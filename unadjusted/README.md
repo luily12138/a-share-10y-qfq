@@ -28,3 +28,20 @@
 - 股票池为2026-12-30存续名单+深市退市名单, 上市退市股缺失, 仍有幸存者偏差
 - 名称为当前名称, 历史曾用名未包含
 - BaoStock云端连不上, 本包未使用; 本地可用 download_baostock_10y.py 补 amount/turnover/涨跌停/ST历史 (BaoStock adjustflag=3含这些字段)
+
+## 补数更新 2026-12-31 (amount/turnover/交易状态)
+
+### amount + turnover 已补齐
+- 来源: 东方财富 push2his 不复权K线 f57成交额(元) f61换手率(%), 2026-12-30/31 拉取, 5224只全部成功失败0
+- 口径验证: 贵州茅台 2026-12-01 amount=5,679,880,937元 (约56.8亿), turnover=0.31%
+- supplemental/amount_turnover_YYYY.parquet: date,symbol,code,amount,turnover, 共10,784,588行
+- 已回填 data_by_year 每年文件 amount/turnover 列: 与不复权行情10,784,016行同日期同证券对齐率100% (supplemental多出572行东财有而腾讯行情无的日期, 未回填, 保留在supplemental供核对)
+- 新增 is_st 列: 空列 (见下)
+
+### 每日ST / 停牌 / 涨跌停价: 条件缺失, 未强算
+- ST历史: **缺失**。尝试 akshare stock_info_change_name 曾用名接口, 只有名称序列无生效日期, 无法可靠推导ST区间; 未用当前名称回填。is_st 保持空。
+- 停牌: trading_status/trading_status_YYYY.parquet 只标 suspected_suspension_or_unknown=1 (疑似停牌/未知, 共147,783行), 口径=上市区间内交易日历有而该股无行情。**缺行不等于停牌确认**, 也可能是数据源缺失; interval_basis标注区间依据(list_date/first_bar)。2016-2018疑似行较多(股灾后长期停牌期+数据缺口), 使用时须甄别。
+- 涨跌停价 upper_limit/lower_limit: **保持空**。派生需官方除权参考昨收+历史生效ST+板块规则, 本包 pre_close 为前日close派生非官方昨收, ST历史缺失, 条件不齐不强算, 避免除权日/ST日算错价。
+
+### 仍缺失
+- 每日ST/*ST/风险警示历史、官方除权参考昨收、实际涨跌停价、上市退市名单、退市股行情、历史中信一级行业、公司行为。本地 BaoStock (adjustflag=3, tradestatus/isST字段) 可补ST/交易状态。
