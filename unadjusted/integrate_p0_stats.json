@@ -1,0 +1,67 @@
+{
+ "old": {
+  "pre_close_official": 10778792,
+  "is_st": 10495799,
+  "upper_limit": 10488217,
+  "lower_limit": 10488217,
+  "is_st_1": 244595,
+  "exdiv_flag": 35974,
+  "conflicts": 13014
+ },
+ "new": {
+  "pre_close_official": 10778669,
+  "is_st_any": 10495799,
+  "is_st_star": 10480853,
+  "is_st_other": 10379585,
+  "is_st_any_1": 241360,
+  "is_st_star_1": 131495,
+  "is_st_other_1": 120524,
+  "upper_limit": 10498536,
+  "exdiv_flag": 36457,
+  "conflicts": 0,
+  "blank_param_final": 124,
+  "rights_limits_blanked": 9,
+  "ipo_nolimit": 6784,
+  "exdiv_applied": 36371,
+  "exdiv_carried": 397,
+  "rows": 10784016
+ },
+ "rights_exceed": [
+  [
+   "2016-02-05",
+   "sz300106"
+  ],
+  [
+   "2017-07-27",
+   "sz000977"
+  ],
+  [
+   "2017-08-01",
+   "sz300444"
+  ],
+  [
+   "2018-03-14",
+   "sz300231"
+  ],
+  [
+   "2018-04-03",
+   "sz002775"
+  ],
+  [
+   "2019-02-28",
+   "sz002017"
+  ],
+  [
+   "2019-04-17",
+   "sz002166"
+  ],
+  [
+   "2019-12-26",
+   "sz002466"
+  ],
+  [
+   "2020-06-29",
+   "sz002500"
+  ]
+ ]
+}

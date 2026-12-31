@@ -1,0 +1,12 @@
+﻿code,date,field,current_value,corrected_value,action,basis,source_url
+600734,2022-02-15,pre_close_official,2.86,1.23,修正,重整计划资本公积金转增除权参考价1.23元/股;公式[(2.86-0)+0.58*(1555930790/622372316)]/(1+1555930790/622372316)=1.2314->1.23,http://static.cninfo.com.cn/finalpage/2022-02-12/1212351153.PDF
+600734,2022-02-15,upper_limit,3.00,1.29,修正(派生),1.23*1.05=1.2915->1.29(*ST主板5%);当日close=1.29一字涨停与此一致,http://static.cninfo.com.cn/finalpage/2022-02-12/1212351153.PDF
+600734,2022-02-15,lower_limit,2.72,1.17,修正(派生),1.23*0.95=1.1685->1.17,http://static.cninfo.com.cn/finalpage/2022-02-12/1212351153.PDF
+600734,2022-02-15,is_ex_div_event,0,1,修正,"2022-02-14股权登记日(停牌1天),2022-02-15除权除息日,2022-02-16转增股上市;每10股转增25股全部由重整投资人以0.58元/股受让,原股东不获转增",http://static.cninfo.com.cn/finalpage/2022-02-12/1212351153.PDF
+600734,2022-02-15,ex_div_events(事件表),无此事件,"新增特殊事件:reference_price_override=1.23,cash=0,bonus_ratio留空/单列restructuring_ratio=2.5",新增(勿按普通送转填),"若按普通公式(2.86-0)/(1+2.5)=0.82错误;本事件为重整出资人权益调整,参考价公式含投资人受让价0.58",http://static.cninfo.com.cn/finalpage/2022-02-12/1212351154.PDF
+600734,2022-02-15,pre_close,2.86,不改,不修正仅标注,"现表定义pre_close=前一交易日close(派生),2.86符合定义;但不得当官方昨收用,官方昨收见pre_close_official=1.23",README.md字段定义
+600734,2022-02-15,adjust_factor(2022-02-11及以前),0.430070,不改,不修正,"1.23/2.86=0.430070,与现表2022-02-11 adjust_factor一致,复权因子已含本次除权",daily_unadjusted_2022.parquet
+600734,2022-06-15,is_st_star/is_st_other(建议新列),现表只有is_st=1,"is_st_star=0,is_st_other=1,is_st_any=1",新增列,"2022-06-14披露第2022-074号公告,自2022-06-15起撤销退市风险警示并被实施其他风险警示,简称*ST实达->ST实达,仍在风险警示板,涨跌幅5%;2022-06-14停牌无行情行",http://static.cninfo.com.cn/finalpage/2022-07-30/1214175509.PDF
+600734,2022-06-16..2024-06-06,is_st,0(480个交易行),1(其他风险警示),修正,"ST实达期间现表误标0;区间为2022-06-15至2024-06-11撤销其他风险警示生效前最后一个交易日2024-06-06(2024-06-07停牌,2024-06-11复牌简称实达集团,涨跌幅5%->10%)",http://static.cninfo.com.cn/finalpage/2024-04-20/1219705292.PDF
+600734,2022-06-16..2024-06-06,upper_limit/lower_limit,按10%派生,"按5%重派生:round(pre_close_official*1.05,2)/round(pre_close_official*0.95,2)",修正(派生),"该段实际日涨跌幅均在约±5%内(最大+5.15%/最小-5.09%,为低价股取整),与5%限制一致,与现表10%限价矛盾",http://static.cninfo.com.cn/finalpage/2022-07-30/1214175509.PDF
+600734,2024-06-11..,is_st,0,0,不修正,"2024-06-11起撤销其他风险警示,简称实达集团;现表值正确但st_events中effective_date=2024-06-12比公告生效日晚1个交易日",https://www.cnstock.com:443/commonDetail/195615

@@ -1,0 +1,360 @@
+{
+ "sh_events_total": 821,
+ "sh_dup_same_code_ann_label": 5,
+ "sh_events_window_eff2016plus": 815,
+ "sh_by_label_window": [
+  {
+   "label": "*ST->ST 撤销退市+实施/继续其他",
+   "n": 86,
+   "codes": 72
+  },
+  {
+   "label": "实施/叠加其他(无->ST或*ST上叠加)",
+   "n": 91,
+   "codes": 75
+  },
+  {
+   "label": "实施退市(->*ST,若原ST则叠加)",
+   "n": 266,
+   "codes": 197
+  },
+  {
+   "label": "实施退市+实施/继续其他(ST->*ST+ST或无->*ST+ST)",
+   "n": 49,
+   "codes": 46
+  },
+  {
+   "label": "撤销其他(ST->无,若无叠加退市)",
+   "n": 94,
+   "codes": 91
+  },
+  {
+   "label": "撤销相关风险警示但继续退市,状态不变",
+   "n": 4,
+   "codes": 4
+  },
+  {
+   "label": "撤销退市(标题未提其他,去向待核)",
+   "n": 136,
+   "codes": 119
+  },
+  {
+   "label": "撤销重整/规范类退市警示但继续退市,状态不变",
+   "n": 13,
+   "codes": 13
+  },
+  {
+   "label": "撤销风险警示(标题未分退市/其他,待核)",
+   "n": 5,
+   "codes": 5
+  },
+  {
+   "label": "继续风险警示,状态不变",
+   "n": 67,
+   "codes": 47
+  },
+  {
+   "label": "风险警示(标题未分退市/其他,待核)",
+   "n": 4,
+   "codes": 4
+  }
+ ],
+ "sh_star_to_other_by_cls": [
+  {
+   "cls": "st_off",
+   "n": 34,
+   "codes": 28
+  },
+  {
+   "cls": "st_on",
+   "n": 52,
+   "codes": 49
+  }
+ ],
+ "sz_name_change_total": 7525,
+ "sz_a_share_prefix_change_2016plus": 1147,
+ "sz_by_transition": [
+  {
+   "pre": "*ST",
+   "post": "ST",
+   "n": 89,
+   "codes": 82
+  },
+  {
+   "pre": "*ST",
+   "post": "无",
+   "n": 304,
+   "codes": 274
+  },
+  {
+   "pre": "ST",
+   "post": "*ST",
+   "n": 119,
+   "codes": 107
+  },
+  {
+   "pre": "ST",
+   "post": "无",
+   "n": 97,
+   "codes": 95
+  },
+  {
+   "pre": "无",
+   "post": "*ST",
+   "n": 331,
+   "codes": 296
+  },
+  {
+   "pre": "无",
+   "post": "ST",
+   "n": 207,
+   "codes": 201
+  }
+ ],
+ "transitions_csv_rows": 1878,
+ "transitions_by_market": {
+  "SZ": 1147,
+  "SH": 731
+ },
+ "sh_star_to_other_stoff_windows": 34,
+ "sh_wrong_is_st0_rows_in_star_to_other_stoff_windows": 10711,
+ "rows_in_windows_total": 10712,
+ "main_board_st_rows_from_2026_07_06": 13904,
+ "main_board_st_rows_close_above_table_upper_from_2026_07_06": 739,
+ "sz_intervals_is_st_by_prefix": [
+  {
+   "pref": "*ST",
+   "is_st": true,
+   "n": 508
+  },
+  {
+   "pref": "PT",
+   "is_st": false,
+   "n": 6
+  },
+  {
+   "pref": "S",
+   "is_st": false,
+   "n": 1
+  },
+  {
+   "pref": "ST",
+   "is_st": true,
+   "n": 308
+  },
+  {
+   "pref": "无",
+   "is_st": false,
+   "n": 6072
+  }
+ ],
+ "sh_star_to_other_stoff_window_detail": [
+  {
+   "code": "600084",
+   "start": "2020-05-12",
+   "end_exclusive": "2021-04-28",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600091",
+   "start": "2016-03-31",
+   "end_exclusive": "2021-05-06",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600119",
+   "start": "2020-04-22",
+   "end_exclusive": "2021-05-18",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600149",
+   "start": "2018-05-11",
+   "end_exclusive": "2021-04-19",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600157",
+   "start": "2021-01-20",
+   "end_exclusive": "2021-05-06",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600209",
+   "start": "2019-05-07",
+   "end_exclusive": "2021-03-23",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600228",
+   "start": "2018-05-11",
+   "end_exclusive": "2021-04-07",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600234",
+   "start": "2017-03-28",
+   "end_exclusive": "2021-05-12",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600234",
+   "start": "2020-04-10",
+   "end_exclusive": "2021-05-12",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600238",
+   "start": "2019-04-29",
+   "end_exclusive": "2021-04-12",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600247",
+   "start": "2016-05-10",
+   "end_exclusive": "2018-05-04",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600247",
+   "start": "2019-05-10",
+   "end_exclusive": "2020-07-02",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600265",
+   "start": "2017-02-13",
+   "end_exclusive": "2021-05-06",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600301",
+   "start": "2017-04-11",
+   "end_exclusive": "2021-04-29",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600321",
+   "start": "2019-04-02",
+   "end_exclusive": "2020-04-22",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600385",
+   "start": "2020-05-06",
+   "end_exclusive": "2021-04-28",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600595",
+   "start": "2020-05-06",
+   "end_exclusive": "2020-12-16",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600608",
+   "start": "2016-05-06",
+   "end_exclusive": "2016-10-28",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600608",
+   "start": "2018-04-09",
+   "end_exclusive": "2022-04-28",
+   "end_event": "继续风险警示,状态不变"
+  },
+  {
+   "code": "600654",
+   "start": "2018-05-11",
+   "end_exclusive": "2022-05-09",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600654",
+   "start": "2020-05-12",
+   "end_exclusive": "2022-05-09",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600666",
+   "start": "2020-05-07",
+   "end_exclusive": "2022-04-26",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600698",
+   "start": "2020-05-06",
+   "end_exclusive": "2021-06-07",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600721",
+   "start": "2020-05-06",
+   "end_exclusive": "2021-04-02",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600725",
+   "start": "2017-03-17",
+   "end_exclusive": "2021-06-02",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600734",
+   "start": "2022-06-15",
+   "end_exclusive": "2024-06-11",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600747",
+   "start": "2018-05-11",
+   "end_exclusive": "2019-05-07",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600767",
+   "start": "2018-04-13",
+   "end_exclusive": "2021-08-11",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600767",
+   "start": "2018-04-18",
+   "end_exclusive": "2021-08-11",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600817",
+   "start": "2018-05-10",
+   "end_exclusive": "2021-04-20",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "600877",
+   "start": "2018-04-04",
+   "end_exclusive": "2019-03-27",
+   "end_event": "实施退市(->*ST,若原ST则叠加)"
+  },
+  {
+   "code": "600877",
+   "start": "2020-04-22",
+   "end_exclusive": "2021-05-14",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  },
+  {
+   "code": "601558",
+   "start": "2018-04-13",
+   "end_exclusive": "2027-01-01",
+   "end_event": "无后续事件(至数据末)"
+  },
+  {
+   "code": "601777",
+   "start": "2021-03-05",
+   "end_exclusive": "2021-04-27",
+   "end_event": "撤销其他(ST->无,若无叠加退市)"
+  }
+ ],
+ "sh_ann_before_2016_eff_clamped_in_window": 45,
+ "sh_wrong_is_st0_rows_union": 9971,
+ "rows_in_windows_union": 9972
+}
