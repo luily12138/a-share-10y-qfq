@@ -59,3 +59,12 @@
 - 停复牌confirmed: suspension_confirmed/按年文件, 东财停复牌事件3732条展开为每日31,797行(全天停牌30,786行, 盘中停牌单独is_full_day=0)。事件覆盖可能不完整(尤其早期), 未覆盖的缺行仍只标疑似停牌/未知(trading_status/)。
 - supplemental/preclose_st_limits_YYYY.parquet 为上述字段按年补充文件; st_intervals_sz.parquet、ex_div_events.parquet、suspension_events_em_raw.csv、sz_name_change_raw.csv 为原始/中间证据。
 - 仍缺: 沪市每日ST、沪市主板涨跌停价、配股等公司行为修正、上市退市名单与退市股行情、历史中信行业。
+
+## 补数3结果 (2026-12-31: 沪市ST/退市行情/财报/股本市值)
+探针结论: 交易所公布的逐日除权参考昨收无免费源(东财f60涨跌额=close-前日close已实测非官方昨收;腾讯/新浪历史接口无昨收字段),现有pre_close_official公式派生版即上限。配股影响可忽略:股本变更事件2016-2026无一例配股上市(沪深仅2011年1例),公式未含配股的偏差范围≈0。增发/债转股等不触发除权参考价调整。
+- 沪市ST is_st: 东财F10 FORMERNAME只有名称序列无日期;改走巨潮资讯公告:沪市曾用名含ST/PT的416只逐只查"风险警示"公告3204条,剔除申请/可能/提示/预审计后821条实施/撤销事件(284只),生效日=公告后第2个交易日(停牌1天后复牌生效,derived_from_cninfo_announcement;全筑603030验证:2023-05-05起*ST、2024-07-11撤销,与公告一致)。曾ST但窗口内无公告的132只(多为2015年前ST)沪市行is_st留空。沪市行is_st已知4,358,164/4,646,381(93.8%)。st_intervals_sh.parquet/st_events_sh_cninfo.parquet为区间与原始事件。
+- 涨跌停价: 沪市主板按is_st补派生(derived_rule),总覆盖10,488,217/10,784,016(97.26%);仍空为新股特殊期+沪市ST未知行。
+- 退市名单与行情: 上交所退市名单163只(akshare stock_info_sh_delist,delist_date实为暂停上市日期,已标注source)补入stock_master(共5601行);2016年后退市/暂停上市276只(沪115+深161)腾讯不复权日线全部拿到,delisted_daily_unadjusted.parquet共420,618行(无amount/turnover/is_st)。幸存者偏差大幅收窄但未消除:2016年前退市股、退市整理期后转三板行情不在内。
+- 财报 financial_income/balance/cashflow_core.parquet: 东财数据中心三表核心字段,2016Q1-2026Q3,利润表226,734行/资产负债表215,021行/现金流221,195行(含退市股),带REPORT_DATE/NOTICE_DATE(首次公告日)/UPDATE_DATE。**point-in-time缺口**: 数值为东财最新修订值(value_basis=latest_revised_em_not_original),不是首次公告原始值;UPDATE_DATE为东财最后更新日,不等于更正公告日期;原始值与更正链免费源拿不到(需逐份解析巨潮公告PDF),使用时禁止把修订值当当时可见值回测,NOTICE_DATE只能作可见时点下限参考。
+- 每日总股本/总市值: 东财股本变更事件152,244条(share_change_events.parquet,END_DATE为变更生效日),每日total_shares=最近一次变更后总股本(derived_from_share_change_events,生效日之间沿用),total_mkt_cap=close×total_shares(derived)。覆盖10,641,135/10,784,016(98.67%),缺失为首个股本事件晚于上市初期行。supplemental/shares_st_limits_YYYY.parquet为按年补充。
+- 仍缺: 官方逐日昨收(无免费源)、132只沪市曾ST股ST区间、财报原始值与更正链、退市股amount/turnover、历史中信行业。

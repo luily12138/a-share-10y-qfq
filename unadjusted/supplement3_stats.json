@@ -1,0 +1,39 @@
+{
+ "sh_st": {
+  "announcements": 3204,
+  "events_used": 821,
+  "codes_with_events": 284,
+  "st_intervals": 366,
+  "codes_with_interval": 284
+ },
+ "equity_events": 152244,
+ "total_rows": 10784016,
+ "sh_rows": 4646381,
+ "sh_st_known": 4358164,
+ "shares_known": 10641135,
+ "limit_known": 10488217,
+ "delisted": {
+  "targets": 276,
+  "with_data": 276,
+  "rows": 420618,
+  "sh_targets": 115,
+  "sz_targets": 161
+ },
+ "stock_master_rows": 5601,
+ "sh_delisted_added": 163,
+ "fin_income": {
+  "rows": 226734,
+  "codes": 7357,
+  "notice_ne_update": 190523
+ },
+ "fin_balance": {
+  "rows": 215021,
+  "codes": 7223,
+  "notice_ne_update": 65072
+ },
+ "fin_cashflow": {
+  "rows": 221195,
+  "codes": 7222,
+  "notice_ne_update": 185938
+ }
+}
