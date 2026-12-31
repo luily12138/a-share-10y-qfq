@@ -1,0 +1,116 @@
+{
+ "rows": 1662,
+ "docs": 1661,
+ "companies": 60,
+ "extract_status": {
+  "ok": 1532,
+  "no_consolidated_statements_found": 86,
+  "correction_unparsed": 42,
+  "correction_parsed": 2
+ },
+ "version_event": {
+  "original": 1527,
+  "updated": 46,
+  "cancelled_original": 45,
+  "correction": 44
+ },
+ "field_fill": {
+  "TOTAL_OPERATE_INCOME": 1280,
+  "OPERATE_INCOME": 1149,
+  "TOTAL_PROFIT": 1172,
+  "INCOME_TAX": 1178,
+  "NETPROFIT": 1209,
+  "PARENT_NETPROFIT": 1326,
+  "PARENT_NETPROFIT_DEDUCTED": 295,
+  "TOTAL_ASSETS": 1423,
+  "TOTAL_LIABILITIES": 1372,
+  "TOTAL_PARENT_EQUITY": 1257,
+  "TOTAL_EQUITY": 1375,
+  "NOTES_PAYABLE": 708,
+  "ACCOUNTS_PAYABLE": 1116,
+  "NOTES_ACCOUNTS_PAYABLE": 153,
+  "ADVANCE_RECEIPTS": 1017,
+  "CONTRACT_LIABILITIES": 514,
+  "NETCASH_OPERATE": 1213,
+  "OPERATE_CASH_INFLOW": 1242,
+  "OPERATE_CASH_OUTFLOW": 1244,
+  "SALES_CASH_RECEIVED": 1226,
+  "OTHER_OPERATE_CASH_RECEIVED": 1145,
+  "OTHER_OPERATE_CASH_PAID": 1150,
+  "CAPEX_CASH_PAID": 1178
+ },
+ "field_fill_rate": {
+  "TOTAL_OPERATE_INCOME": 0.7702,
+  "OPERATE_INCOME": 0.6913,
+  "TOTAL_PROFIT": 0.7052,
+  "INCOME_TAX": 0.7088,
+  "NETPROFIT": 0.7274,
+  "PARENT_NETPROFIT": 0.7978,
+  "PARENT_NETPROFIT_DEDUCTED": 0.1775,
+  "TOTAL_ASSETS": 0.8562,
+  "TOTAL_LIABILITIES": 0.8255,
+  "TOTAL_PARENT_EQUITY": 0.7563,
+  "TOTAL_EQUITY": 0.8273,
+  "NOTES_PAYABLE": 0.426,
+  "ACCOUNTS_PAYABLE": 0.6715,
+  "NOTES_ACCOUNTS_PAYABLE": 0.0921,
+  "ADVANCE_RECEIPTS": 0.6119,
+  "CONTRACT_LIABILITIES": 0.3093,
+  "NETCASH_OPERATE": 0.7298,
+  "OPERATE_CASH_INFLOW": 0.7473,
+  "OPERATE_CASH_OUTFLOW": 0.7485,
+  "SALES_CASH_RECEIVED": 0.7377,
+  "OTHER_OPERATE_CASH_RECEIVED": 0.6889,
+  "OTHER_OPERATE_CASH_PAID": 0.6919,
+  "CAPEX_CASH_PAID": 0.7088
+ },
+ "three_nonnull_P_CFO_A": 1095,
+ "correction_rows": 44,
+ "correction_parsed_rows": 2,
+ "scan": {
+  "cells_total": 127223,
+  "cells_ok": 113631,
+  "unit_unknown_cells": 2304,
+  "unit_conflict_cells": 59,
+  "non_cny_cells": 0,
+  "token_unit_mismatch": 0,
+  "suspect_unscaled": 0,
+  "column_unclassified_cells": 4184,
+  "blank_na_cells": 11030,
+  "dash_na_cells": 598,
+  "period_mismatch_target_cells": 0,
+  "single_cumulative_ambiguous_field_docs": 3,
+  "same_day_multiversion_groups": 38,
+  "identity_assets_liab_equity": {
+   "n": 1357,
+   "pass": 1347,
+   "fail": 10
+  },
+  "identity_cfo_inflow_outflow": {
+   "n": 1193,
+   "pass_either_sign": 1185,
+   "fail": 8
+  },
+  "identity_netprofit": {
+   "n": 1072,
+   "pass_either_sign": 1056,
+   "fail": 16
+  },
+  "f1_fill": {
+   "SALES_CASH_RECEIVED": 1226,
+   "NOTES_PAYABLE": 708,
+   "ACCOUNTS_PAYABLE": 1116,
+   "NOTES_ACCOUNTS_PAYABLE": 153,
+   "ADVANCE_RECEIPTS": 1017,
+   "CONTRACT_LIABILITIES": 514,
+   "OTHER_OPERATE_CASH_RECEIVED": 1145,
+   "OTHER_OPERATE_CASH_PAID": 1150,
+   "PARENT_NETPROFIT_DEDUCTED": 295
+  }
+ },
+ "sha256": {
+  "financial_pit_batch1_v2.parquet": "d04dc69a966a42035e0c25f9c669a452231ce56527b3741d3bec2c3f6c9403cf",
+  "financial_pit_batch1_v2.csv": "9ee2fb3bec481fa6ea37a436bb993cd13dd2ad69cf099d0563088f77c2f3b30c",
+  "financial_pit_batch1_v2_cells.parquet": "d7acab70978f9fb937784fc5710a8af41031a3837201d1f3534febc4e1b4ec05"
+ }
+}

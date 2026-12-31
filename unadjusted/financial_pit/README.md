@@ -73,3 +73,12 @@ PIT 使用：按 `announcement_date <= 交易日` 取当时最新 `version_seq`�
 - 剩余约 3,055 家、约 81,071 份；按本批实际平均 2.5MB/份估下载量约 200GB（adjunct 口径约 148GB，实际大于 adjunct 标注）。
 - 工时区间：按首轮 0.64 MB/s 约 88 小时；按后期重抽约 1.2–1.7 MB/s 约 33–47 小时。单机 6 并发流式处理，建议按 `--offset` 分批（如每批 60–120 家）断点续跑，每批复用本解析器并做恒等式+东财对照质检；更正影响表解析与 OCR 兜底另行预算。
 - 复跑命令：`~/workspace/stock-backtest/.venv/bin/python fetch_batch1.py --mode batch1 --n-companies 60 --offset 60 --workers 6`（offset 递增；注意 build 脚本的 docs/companies 文件名固定为 batch1，扩批时需改名隔离）。
+
+## Batch1 v2 审计修复重提取（2026-12-31，刀盾审计 3c1a479）
+
+- 口径：双门槛（公告日 ≤2022-12-31 且报告期 2016–2022）1661 份文档、1662 行（000010 更正拆 Q1/H1 两行）；原 PDF 巨潮流式下载不存全量；未知 NULL；不用东财修订值纠正原报；无后视 version_seq/version_count/superseded_by 字段。
+- 修复：单位绑定每个原始数字格（连续表继承、后续确认回算、只乘一次、单位未知/冲突/非 CNY 置 NULL+flag）；四列按物理列/x 位置+表头含义（0/横杠/空白不移位、表头不明 NULL 不回退第一列）；更正拆实际影响期逐字段更正前后、未解析更正阻断回退、同日多版按首完整交易日收盘后可知（pit_snapshot helper）。
+- 字段 22 个：补回利润总额/所得税/经营流入/流出，F1 独立字段（销售实收/应付票据/应付账款/应付票据及应付账款/预收/合同负债/其他经营收付/扣非归母）。
+- 产物：financial_pit_batch1_v2.parquet/csv（宽表）、financial_pit_batch1_v2_cells.parquet（伴随长表：code/announcement_id/date/report_period/period_start/end/scope/statement_type/page_num/table_id/row_label/column_label/column_index/printed_token/original_unit/currency/scale_to_cny/value_yuan/value_status/adjustment_basis/version_event/source_file_sha256）、batch1_v2_stats.json（覆盖/填充/扫描/SHA256）。
+- 结果：ok 1532、no_consolidated 86（含 600028 2018H1 扫描版无文本层）、correction_parsed 2 行（000010 Q1/H1）、correction_unparsed 42 行（保留未知、PIT 阻断回退）。锚点 600028 四项百万元精确、600029 累计 4175/16457/248935 百万及上年 CFO 调整前 17163/后 17124 分开、000557 CFO 30,738,092.89 防放大、000010 合同负债更正前后拆期，单测 15/15。
+- 全批次扫描与分层盲抽见 batch1_v2_stats.json / batch1_v2_blind_summary.json。
