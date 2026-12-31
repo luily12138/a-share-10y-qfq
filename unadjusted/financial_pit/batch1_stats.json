@@ -1,0 +1,135 @@
+{
+ "companies": 60,
+ "docs_selected": 1724,
+ "docs_downloaded": 1724,
+ "docs_failed_attempts_then_retried": 10,
+ "docs_missing": 0,
+ "rows": 1724,
+ "pdf_bytes_downloaded": 4308891129,
+ "elapsed_sec": 6700.0,
+ "mb_per_sec": 0.6431180789552239,
+ "docs_per_sec": 0.2573134328358209,
+ "extract_status": {
+  "ok": 1595,
+  "no_consolidated_statements_found": 129
+ },
+ "version_type": {
+  "原始": 1587,
+  "更新后/修订版": 48,
+  "原始(已取消)": 45,
+  "更正公告": 44
+ },
+ "doc_type": {
+  "定期报告": 1632,
+  "修订": 48,
+  "更正": 44
+ },
+ "ok_rate_rows": 0.9251740139211136,
+ "field_fill_all_rows": {
+  "TOTAL_OPERATE_INCOME": 0.8178654292343387,
+  "OPERATE_INCOME": 0.8480278422273781,
+  "NETPROFIT": 0.9071925754060325,
+  "PARENT_NETPROFIT": 0.8660092807424594,
+  "TOTAL_ASSETS": 0.9153132250580046,
+  "TOTAL_LIABILITIES": 0.9071925754060325,
+  "TOTAL_PARENT_EQUITY": 0.8938515081206496,
+  "TOTAL_EQUITY": 0.9129930394431555,
+  "NETCASH_OPERATE": 0.8903712296983759,
+  "CAPEX_CASH_PAID": 0.8810904872389791
+ },
+ "field_fill_ok_rows": {
+  "TOTAL_OPERATE_INCOME": 0.8840125391849529,
+  "OPERATE_INCOME": 0.9166144200626959,
+  "NETPROFIT": 0.980564263322884,
+  "PARENT_NETPROFIT": 0.936050156739812,
+  "TOTAL_ASSETS": 0.9893416927899686,
+  "TOTAL_LIABILITIES": 0.980564263322884,
+  "TOTAL_PARENT_EQUITY": 0.9661442006269593,
+  "TOTAL_EQUITY": 0.986833855799373,
+  "NETCASH_OPERATE": 0.9623824451410659,
+  "CAPEX_CASH_PAID": 0.9523510971786834
+ },
+ "by_period_year": {
+  "2016": 254,
+  "2017": 249,
+  "2018": 255,
+  "2019": 246,
+  "2020": 239,
+  "2021": 244,
+  "2022": 237
+ },
+ "multi_version_periods": 62,
+ "periods_total": 1614,
+ "balance_identity_n": 1561,
+ "balance_identity_rel_lt_0.1pct": 0.9980781550288277,
+ "balance_identity_rel_median": 0.0,
+ "em_compare_first_version": {
+  "TOTAL_OPERATE_INCOME": {
+   "n_pit": 1353,
+   "n_both": 1353,
+   "n_same": 1179,
+   "n_diff": 174,
+   "n_em_missing": 0
+  },
+  "OPERATE_INCOME": {
+   "n_pit": 1407,
+   "n_both": 1407,
+   "n_same": 1219,
+   "n_diff": 188,
+   "n_em_missing": 0
+  },
+  "NETPROFIT": {
+   "n_pit": 1503,
+   "n_both": 1503,
+   "n_same": 1276,
+   "n_diff": 227,
+   "n_em_missing": 0
+  },
+  "PARENT_NETPROFIT": {
+   "n_pit": 1433,
+   "n_both": 1433,
+   "n_same": 1197,
+   "n_diff": 236,
+   "n_em_missing": 0
+  },
+  "TOTAL_ASSETS": {
+   "n_pit": 1517,
+   "n_both": 1425,
+   "n_same": 1342,
+   "n_diff": 83,
+   "n_em_missing": 92
+  },
+  "TOTAL_LIABILITIES": {
+   "n_pit": 1506,
+   "n_both": 1418,
+   "n_same": 1345,
+   "n_diff": 73,
+   "n_em_missing": 88
+  },
+  "TOTAL_PARENT_EQUITY": {
+   "n_pit": 1482,
+   "n_both": 1422,
+   "n_same": 1344,
+   "n_diff": 78,
+   "n_em_missing": 60
+  },
+  "TOTAL_EQUITY": {
+   "n_pit": 1515,
+   "n_both": 1423,
+   "n_same": 1343,
+   "n_diff": 80,
+   "n_em_missing": 92
+  },
+  "NETCASH_OPERATE": {
+   "n_pit": 1477,
+   "n_both": 1406,
+   "n_same": 1217,
+   "n_diff": 189,
+   "n_em_missing": 71
+  },
+  "CAPEX_CASH_PAID": {
+   "note": "no EM core field"
+  }
+ },
+ "em_diff_rows": 1328
+}

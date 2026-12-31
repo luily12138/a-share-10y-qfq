@@ -1,0 +1,24 @@
+code,symbol,name,event_type,record_date,ex_date,pay_date,cash_per_share,split_ratio,event_text,source,notes
+159919,sz159919,嘉实沪深300ETF,share_fold,2012-11-30,2012-11-30,,,0.38221954,份额折算 1:0.38221954,cninfo_announcement+tiantian_fund_fhsp_page+lsjz_FHSP,"折算处理日停牌,2012-12-03复牌;折算后净值2.1396;最小申赎单位200万->90万份"
+159919,sz159919,嘉实沪深300ETF,share_fold,2019-01-11,2019-01-11,,,1.110680861,份额折算 1:1.110680861,cninfo_announcement+tiantian_fund_fhsp_page+lsjz_FHSP,"折算日停牌,2019-01-14复牌;折算后净值3.0938"
+159919,sz159919,嘉实沪深300ETF,cash_dividend,2020-09-11,2020-09-14,2020-09-15,0.152,,每10份派现金1.5200元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+159919,sz159919,嘉实沪深300ETF,cash_dividend,2021-09-10,2021-09-13,2021-09-14,0.06999999999999999,,每10份派现金0.7000元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+159919,sz159919,嘉实沪深300ETF,cash_dividend,2024-09-13,2024-09-18,2024-09-19,0.0453,,每10份派现金0.4530元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+159919,sz159919,嘉实沪深300ETF,cash_dividend,2025-03-28,2025-03-31,2025-04-01,0.0661,,每10份派现金0.6610元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+159919,sz159919,嘉实沪深300ETF,cash_dividend,2025-12-05,2025-12-08,2025-12-09,0.0728,,每10份派现金0.7280元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+159919,sz159919,嘉实沪深300ETF,cash_dividend,2026-12-25,2026-12-28,2026-12-29,0.051000000000000004,,每10份派现金0.5100元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,share_fold,2012-05-11,2012-05-11,,,0.37094933,份额折算 1:0.37094933,cninfo_announcement+tiantian_fund_fhsp_page+lsjz_FHSP,"上市前折算(2012-05-14变更登记,2012-05-28上市);不影响上市后市价序列"
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2012-12-17,2012-12-18,2012-12-24,0.033,,每10份派现金0.3300元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2014-01-20,2014-01-21,2014-01-27,0.048,,每10份派现金0.4800元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2015-01-19,2015-01-20,2015-01-23,0.034999999999999996,,每10份派现金0.3500元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2016-01-19,2016-01-20,2016-01-25,0.051000000000000004,,每10份派现金0.5100元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2017-01-20,2017-01-23,2017-01-26,0.05500000000000001,,每10份派现金0.5500元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2018-01-22,2018-01-23,2018-01-26,0.046,,每10份派现金0.4600元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2019-01-15,2019-01-16,2019-01-21,0.059,,每10份派现金0.5900元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2019-12-10,2019-12-11,2019-12-16,0.062,,每10份派现金0.6200元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2021-01-15,2021-01-18,2021-01-21,0.072,,每10份派现金0.7200元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2022-01-18,2022-01-19,2022-01-24,0.075,,每10份派现金0.7500元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2023-01-13,2023-01-16,2023-01-19,0.064,,每10份派现金0.6400元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2024-01-17,2024-01-18,2024-01-23,0.06899999999999999,,每10份派现金0.6900元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2025-06-17,2025-06-18,2025-06-27,0.088,,每10份派现金0.8800元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,
+510300,sh510300,华泰柏瑞沪深300ETF,cash_dividend,2026-01-16,2026-01-19,2026-01-27,0.123,,每10份派现金1.2300元,tiantian_fund_fhsp_page+lsjz_FHSP+sina_cum_dividend_check,

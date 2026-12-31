@@ -1,0 +1,146 @@
+{
+ "rows_hs": 36480,
+ "rows_all_incl_bj_excluded": 38606,
+ "bj_excluded": 2126,
+ "by_event_type": {
+  "dividend_bonus": 36392,
+  "rights_issue": 82,
+  "directional_capital_reserve_conversion": 2,
+  "special_cash_dividend": 2,
+  "dividend_bonus_fhps_missing": 1,
+  "restructuring_capital_reserve_conversion": 1
+ },
+ "verification_status": {
+  "unverified_batch_fields_only": 36396,
+  "verified_cross_source_existing_rights_check": 82,
+  "verified_announcement_pdf_existing_check": 2
+ },
+ "announcement_match_basis": {
+  "cninfo_ann_list_auto_match_code+announcement_date_unique_unverified_content": 35503,
+  "cninfo_ann_list_auto_match_ambiguous_2": 491,
+  "cninfo_ann_list_no_match": 398,
+  "rights_listing_announcement_existing": 82,
+  "cninfo_ann_list_auto_match_ambiguous_3": 6
+ },
+ "coverage": {
+  "cash_pay_date_all": {
+   "denom": 36480,
+   "non_null": 35947,
+   "pct": 98.54
+  },
+  "cash_pay_date_cash_gt0": {
+   "denom": 35952,
+   "non_null": 35947,
+   "pct": 99.99
+  },
+  "new_share_tradable_all": {
+   "denom": 36480,
+   "non_null": 3042,
+   "pct": 8.34
+  },
+  "new_share_tradable_bonus_transfer_gt0": {
+   "denom": 4842,
+   "non_null": 2960,
+   "pct": 61.13
+  },
+  "new_share_tradable_bonus_transfer_sh": {
+   "denom": 1873,
+   "non_null": 9,
+   "pct": 0.48
+  },
+  "new_share_tradable_bonus_transfer_sz": {
+   "denom": 2969,
+   "non_null": 2951,
+   "pct": 99.39
+  },
+  "announcement_id": {
+   "denom": 36480,
+   "non_null": 35585,
+   "pct": 97.55
+  },
+  "announcement_url": {
+   "denom": 36480,
+   "non_null": 35585,
+   "pct": 97.55
+  },
+  "bonus_funding_source_verified": {
+   "denom": 36480,
+   "non_null": 2,
+   "pct": 0.01
+  },
+  "transfer_funding_source_verified": {
+   "denom": 36480,
+   "non_null": 2,
+   "pct": 0.01
+  },
+  "rights_actual_ratio": {
+   "denom": 82,
+   "non_null": 82,
+   "pct": 100.0
+  },
+  "rights_pay_start": {
+   "denom": 82,
+   "non_null": 82,
+   "pct": 100.0
+  },
+  "rights_pay_end": {
+   "denom": 82,
+   "non_null": 82,
+   "pct": 100.0
+  },
+  "rights_listing": {
+   "denom": 82,
+   "non_null": 82,
+   "pct": 100.0
+  },
+  "tax_basis": {
+   "denom": 36480,
+   "non_null": 36480,
+   "pct": 100.0
+  }
+ },
+ "missing_cash_pay_cash_gt0": [
+  {
+   "code": "002487",
+   "symbol": "sz002487",
+   "record_date": "2025-10-27",
+   "ex_date": "2025-10-28",
+   "cash_per_share": 0.086,
+   "announcement_id": "1224723740"
+  },
+  {
+   "code": "301080",
+   "symbol": "sz301080",
+   "record_date": "2026-12-01",
+   "ex_date": "2026-12-02",
+   "cash_per_share": 0.3,
+   "announcement_id": "1225687828"
+  },
+  {
+   "code": "002518",
+   "symbol": "sz002518",
+   "record_date": "2026-12-09",
+   "ex_date": "2026-12-10",
+   "cash_per_share": 0.18,
+   "announcement_id": "1225704116"
+  },
+  {
+   "code": "688799",
+   "symbol": "sh688799",
+   "record_date": "2026-12-11",
+   "ex_date": "2026-12-14",
+   "cash_per_share": 0.4,
+   "announcement_id": "1225712074"
+  },
+  {
+   "code": "600519",
+   "symbol": "sh600519",
+   "record_date": "2026-12-17",
+   "ex_date": "2026-12-18",
+   "cash_per_share": 25.6,
+   "announcement_id": "1225720858"
+  }
+ ],
+ "unique_announcements_fetched": 45130,
+ "impl_title_announcements": 41621
+}
