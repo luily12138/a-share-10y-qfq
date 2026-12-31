@@ -1,0 +1,36 @@
+{
+  "master_etfs": 160,
+  "broad": 63,
+  "industry": 97,
+  "categories": 56,
+  "list_date_blank": 93,
+  "tracking_blank": 0,
+  "fee_blank": 0,
+  "daily_rows": 226647,
+  "daily_etfs": 160,
+  "daily_date_min": "2016-01-04",
+  "daily_date_max": "2026-12-31",
+  "daily_by_source": {
+    "eastmoney_fund_etf_hist_em_unadjusted": {
+      "rows": 18289,
+      "etfs": 12
+    },
+    "sina_fund_etf_hist_sina_unadjusted_fallback_tencent_waf_eastmoney_ratelimit": {
+      "rows": 1844,
+      "etfs": 2
+    },
+    "tencent_fqkline_unadjusted_ohlcv+sina_amount": {
+      "rows": 206514,
+      "etfs": 146
+    }
+  },
+  "amount_missing": 168,
+  "turnover_nonnull": 18289,
+  "turnover_etfs": 12,
+  "daily_failed": [],
+  "dividend_rows": 98,
+  "dividend_etfs": 22,
+  "tri_rows": 2671,
+  "tri_date_min": "2016-01-04",
+  "tri_date_max": "2026-12-30"
+}

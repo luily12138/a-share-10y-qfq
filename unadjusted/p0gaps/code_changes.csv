@@ -1,0 +1,9 @@
+old_code,new_code,effective_date,old_name,new_name,change_type,announcement_date,announcement_url,source
+000022,001872,2018-12-26,深赤湾A,招商港口,code_change_restructuring,2018-12-26,http://static.cninfo.com.cn/finalpage/2018-12-26/1205690369.PDF,cninfo_implementation_announcement_pdf
+200022,201872,2018-12-26,深赤湾B,招港B,code_change_restructuring_B_share,2018-12-26,http://static.cninfo.com.cn/finalpage/2018-12-26/1205690369.PDF,cninfo_implementation_announcement_pdf
+601313,601360,2018-02-28,江南嘉捷,三六零,code_change_restructuring,2018-02-23,http://static.cninfo.com.cn/finalpage/2018-02-23/1204428590.PDF,cninfo_implementation_announcement_pdf
+000043,001914,2019-12-16,中航善达,招商积余,code_change_restructuring,2019-12-16,http://static.cninfo.com.cn/finalpage/2019-12-16/1207164397.PDF,cninfo_implementation_announcement_pdf
+300114,302132,2025-02-17,中航电测,中航成飞,code_change_restructuring,2025-02-15,http://static.cninfo.com.cn/finalpage/2025-02-15/1222544408.PDF,cninfo_implementation_announcement_pdf
+600087,601975,2019-01-08,退市长油,招商南油(ST长油),relisting_new_code,2018-12-28,http://static.cninfo.com.cn/finalpage/2018-12-28/1205696113.PDF,cninfo_relisting_announcements;effective_date=stock_master_list_date_601975
+601268,601399,2020-06-08,*ST二重,国机重装(ST国重装),relisting_new_code,2020-05-30,http://static.cninfo.com.cn/finalpage/2020-05-30/1207878481.PDF,cninfo_relisting_announcements;effective_date=stock_master_list_date_601399
+000769,001267,2021-11-17,*ST大菲,汇绿生态,relisting_new_code,2021-11-11,http://static.cninfo.com.cn/finalpage/2021-11-11/1211553595.PDF,cninfo_relisting_announcements;effective_date=stock_master_list_date_001267

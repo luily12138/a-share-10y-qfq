@@ -1,0 +1,86 @@
+{
+ "rows": 38606,
+ "by_event_type": {
+  "dividend_bonus": 38518,
+  "rights_issue": 82,
+  "directional_capital_reserve_conversion": 2,
+  "special_cash_dividend": 2,
+  "dividend_bonus_fhps_missing": 1,
+  "restructuring_capital_reserve_conversion": 1
+ },
+ "coverage": {
+  "code": {
+   "non_null": 38606,
+   "pct": 100.0
+  },
+  "symbol": {
+   "non_null": 38606,
+   "pct": 100.0
+  },
+  "event_type": {
+   "non_null": 38606,
+   "pct": 100.0
+  },
+  "record_date": {
+   "non_null": 38606,
+   "pct": 100.0
+  },
+  "ex_date": {
+   "non_null": 38606,
+   "pct": 100.0
+  },
+  "cash_pay_date": {
+   "non_null": 37525,
+   "pct": 97.2
+  },
+  "new_share_tradable_date": {
+   "non_null": 3307,
+   "pct": 8.57
+  },
+  "cash_per_share": {
+   "non_null": 38524,
+   "pct": 99.79
+  },
+  "bonus_ratio": {
+   "non_null": 38524,
+   "pct": 99.79
+  },
+  "transfer_ratio": {
+   "non_null": 38524,
+   "pct": 99.79
+  },
+  "bonus_transfer_total_ratio": {
+   "non_null": 38523,
+   "pct": 99.79
+  },
+  "rights_ratio": {
+   "non_null": 82,
+   "pct": 0.21
+  },
+  "rights_price": {
+   "non_null": 82,
+   "pct": 0.21
+  },
+  "tax_basis": {
+   "non_null": 38031,
+   "pct": 98.51
+  },
+  "announcement_id": {
+   "non_null": 82,
+   "pct": 0.21
+  },
+  "announcement_url": {
+   "non_null": 82,
+   "pct": 0.21
+  },
+  "announcement_date": {
+   "non_null": 38606,
+   "pct": 100.0
+  },
+  "source": {
+   "non_null": 38606,
+   "pct": 100.0
+  }
+ },
+ "cninfo_dividend_events_window": 38188
+}

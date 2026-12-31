@@ -1,0 +1,152 @@
+{
+ "2016": {
+  "rows": 0,
+  "by_reason": {},
+  "by_source": {}
+ },
+ "2017": {
+  "rows": 3,
+  "by_reason": {
+   "resume_listing_first_day_after_suspension": 3
+  },
+  "by_source": {
+   "data_by_year": 3
+  }
+ },
+ "2018": {
+  "rows": 2,
+  "by_reason": {
+   "resume_listing_first_day_after_suspension": 2
+  },
+  "by_source": {
+   "data_by_year": 2
+  }
+ },
+ "2019": {
+  "rows": 347,
+  "by_reason": {
+   "ipo_first5_star": 346,
+   "relisting_first_day": 1
+  },
+  "by_source": {
+   "data_by_year": 347
+  }
+ },
+ "2020": {
+  "rows": 1023,
+  "by_reason": {
+   "ipo_first5_star": 712,
+   "ipo_first5_chinext_registration": 308,
+   "resume_listing_first_day_after_suspension": 2,
+   "relisting_first_day": 1
+  },
+  "by_source": {
+   "data_by_year": 1013,
+   "delisted_daily": 10
+  }
+ },
+ "2021": {
+  "rows": 1826,
+  "by_reason": {
+   "ipo_first5_chinext_registration": 997,
+   "ipo_first5_star": 814,
+   "delisting_period_first_day_post2020_rule": 13,
+   "resume_listing_first_day_after_suspension": 1,
+   "relisting_first_day": 1
+  },
+  "by_source": {
+   "data_by_year": 1808,
+   "delisted_daily": 18
+  }
+ },
+ "2022": {
+  "rows": 1408,
+  "by_reason": {
+   "ipo_first5_chinext_registration": 745,
+   "ipo_first5_star": 620,
+   "delisting_period_first_day_post2020_rule": 42,
+   "resume_listing_first_day_after_suspension": 1
+  },
+  "by_source": {
+   "data_by_year": 1353,
+   "delisted_daily": 55
+  }
+ },
+ "2023": {
+  "rows": 1102,
+  "by_reason": {
+   "ipo_first5_chinext_registration": 552,
+   "ipo_first5_star": 343,
+   "ipo_first5_main_registration": 183,
+   "delisting_period_first_day_post2020_rule": 24
+  },
+  "by_source": {
+   "data_by_year": 1076,
+   "delisted_daily": 26
+  }
+ },
+ "2024": {
+  "rows": 404,
+  "by_reason": {
+   "ipo_first5_chinext_registration": 198,
+   "ipo_first5_main_registration": 119,
+   "ipo_first5_star": 75,
+   "delisting_period_first_day_post2020_rule": 12
+  },
+  "by_source": {
+   "data_by_year": 392,
+   "delisted_daily": 12
+  }
+ },
+ "2025": {
+  "rows": 455,
+  "by_reason": {
+   "ipo_first5_main_registration": 187,
+   "ipo_first5_chinext_registration": 161,
+   "ipo_first5_star": 92,
+   "delisting_period_first_day_post2020_rule": 15
+  },
+  "by_source": {
+   "data_by_year": 440,
+   "delisted_daily": 15
+  }
+ },
+ "2026": {
+  "rows": 378,
+  "by_reason": {
+   "ipo_first5_chinext_registration": 129,
+   "ipo_first5_main_registration": 121,
+   "ipo_first5_star": 112,
+   "delisting_period_first_day_post2020_rule": 16
+  },
+  "by_source": {
+   "data_by_year": 362,
+   "delisted_daily": 16
+  }
+ },
+ "total_rows": 6948,
+ "by_reason": {
+  "ipo_first5_star": 3114,
+  "ipo_first5_chinext_registration": 3090,
+  "ipo_first5_main_registration": 610,
+  "delisting_period_first_day_post2020_rule": 122,
+  "resume_listing_first_day_after_suspension": 9,
+  "relisting_first_day": 3
+ },
+ "resume_dates": {
+  "600732": "2017-06-06",
+  "600710": "2017-07-31",
+  "000155": "2017-12-18",
+  "000629": "2018-08-24",
+  "000950": "2018-08-28",
+  "600610": "2020-08-17",
+  "000995": "2020-12-16",
+  "000792": "2021-08-10",
+  "000670": "2022-08-22"
+ },
+ "relist_dates": {
+  "601975": "2019-01-08",
+  "601399": "2020-06-08",
+  "001267": "2021-11-17"
+ }
+}
