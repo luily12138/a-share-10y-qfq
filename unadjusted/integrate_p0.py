@@ -4,8 +4,14 @@
 """
 import pandas as pd, numpy as np, json, bisect, os, glob
 BASE='/home/hatch/workspace/a-share-unadjusted'; os.chdir(BASE)
-def hu(x):  # half-up to cent
-    return np.floor(np.asarray(x,dtype=float)*100+0.5+1e-9)/100
+from decimal import Decimal, ROUND_HALF_UP
+def hu(x):  # half-up to cent, Decimal throughout (float hu lost 1 tick on
+    # e.g. 16.95*0.9=15.255 -> 15.25 instead of 15.26; see fix_limit_decimal.py)
+    arr = np.asarray(x, dtype=float)
+    out = np.array([float(Decimal(str(v)).quantize(Decimal('0.01'),
+                    rounding=ROUND_HALF_UP)) if np.isfinite(v) else np.nan
+                    for v in arr.ravel()]).reshape(arr.shape)
+    return out
 
 # ---------- stock_master ----------
 m=pd.read_csv('stock_master.csv',dtype=str,keep_default_na=False)
@@ -200,7 +206,8 @@ for _,r in ex[ex.event_type=='dividend_bonus'].sort_values(['code','ex_date']).i
     gi=sym_idx[sym][pos]
     if pos==0: continue  # event at/before first bar: already reflected, no prev close in window
     if np.isnan(ref[gi]): continue
-    ref[gi]=(ref[gi]-r.cash_per_share)/(1+r.bonus_ratio); flag[gi]=1; applied+=1
+    ref[gi]=float((Decimal(str(ref[gi]))-Decimal(str(r.cash_per_share)))
+                  /(Decimal(1)+Decimal(str(r.bonus_ratio)))); flag[gi]=1; applied+=1
     if dates[pos]!=r.ex_date: carried+=1
 print('exdiv applied',applied,'carried-over-suspension',carried)
 # special overrides + rights nominal
