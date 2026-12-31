@@ -33,6 +33,23 @@ def main(prefix='batch1_v2'):
           f"{sample.groupby(['year','original_unit','quarter','version_event']).ngroups}")
     results = []
     pdf_cache = {}
+    # parallel prefetch of sampled originals (sample already fixed above)
+    from concurrent.futures import ThreadPoolExecutor
+    def _fetch(aid):
+        try:
+            resp = requests.get(url[aid], headers=HEAD, timeout=(10, 120))
+            resp.raise_for_status()
+            assert resp.content[:4] == b'%PDF'
+            with tempfile.NamedTemporaryFile(suffix='.pdf', delete=True) as f:
+                f.write(resp.content); f.flush()
+                out = subprocess.run(['pdftotext', '-layout', f.name, '-'],
+                                     capture_output=True, timeout=180)
+            return aid, out.stdout.decode('utf-8', errors='replace').split('\f')
+        except Exception as e:
+            return aid, e
+    with ThreadPoolExecutor(max_workers=16) as ex:
+        for aid, pages in ex.map(_fetch, sorted(sample.announcement_id.unique())):
+            pdf_cache[aid] = pages
     for r in sample.itertuples():
         rec = {'code': r.code, 'report_period': r.report_period,
                'announcement_id': r.announcement_id, 'field': r.field,
@@ -41,17 +58,9 @@ def main(prefix='batch1_v2'):
                'column_label': r.column_label, 'hash': r.hash,
                'token_on_page': None, 'unit_on_page': None, 'error': None}
         try:
-            if r.announcement_id not in pdf_cache:
-                resp = requests.get(url[r.announcement_id], headers=HEAD, timeout=(10, 90))
-                resp.raise_for_status()
-                assert resp.content[:4] == b'%PDF'
-                with tempfile.NamedTemporaryFile(suffix='.pdf', delete=True) as f:
-                    f.write(resp.content); f.flush()
-                    out = subprocess.run(['pdftotext', '-layout', f.name, '-'],
-                                         capture_output=True, timeout=180)
-                pdf_cache[r.announcement_id] = out.stdout.decode(
-                    'utf-8', errors='replace').split('\f')
             pages = pdf_cache[r.announcement_id]
+            if isinstance(pages, Exception):
+                raise pages
             page_text = pages[r.page_num - 1] if 0 < r.page_num <= len(pages) else ''
             rec['token_on_page'] = bool(r.printed_token and
                                         r.printed_token in page_text)

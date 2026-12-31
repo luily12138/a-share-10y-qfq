@@ -1,0 +1,11 @@
+{
+ "sample_n": 398,
+ "inaccessible_originals": 3,
+ "token_not_on_cited_page": 1,
+ "token_error_rate": 0.0025,
+ "unit_not_declared_on_cited_page": 0,
+ "unit_unknown_on_page": 219,
+ "strata": 139,
+ "per_stratum_cap": 3,
+ "method": "sha256(code|period|announcement_id|field) sort, stratified year x unit x quarter x version_event, fixed before inspection"
+}
