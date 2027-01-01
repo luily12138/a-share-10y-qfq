@@ -1,0 +1,6 @@
+effective_date,rule_type,scope,note
+2021-04-06,board_change,SZSE_SME->SZSE_MAIN,"深市中小板与主板合并正式实施,原中小板(002开头)证券类别变更为主板A股,代码简称/交易机制不变"
+2020-08-24,trading_rule_not_board_change,ChiNext,"创业板改革注册制首批上市,涨跌幅20%(板块归属不变)"
+2019-07-22,board_open,STAR,"科创板开市(新设板块,无存量迁移)"
+2023-04-10,trading_rule_not_board_change,SSE_MAIN/SZSE_MAIN,"主板注册制首批上市,新股前5日无涨跌幅(板块归属不变)"
+2026-07-06,trading_rule_not_board_change,SSE_MAIN/SZSE_MAIN,主板ST涨跌幅5%->10%(板块归属不变)

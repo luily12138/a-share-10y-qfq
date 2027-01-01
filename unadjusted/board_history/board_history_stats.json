@@ -1,0 +1,28 @@
+{
+ "stock_master_rows": 5601,
+ "board_counts": {
+  "SSE_MAIN": 1845,
+  "SZSE_MAIN": 1665,
+  "ChiNext": 1455,
+  "STAR": 623,
+  "B股": 13
+ },
+ "sse_delist_rows": 163,
+ "subdivided_144": {
+  "SSE_MAIN": 139,
+  "STAR": 5
+ },
+ "sme_002_stocks": 973,
+ "board_history_rows": 6566,
+ "board_history_by_board": {
+  "SSE_MAIN": 1845,
+  "SZSE_MAIN": 1634,
+  "ChiNext": 1455,
+  "SZSE_SME": 973,
+  "STAR": 623,
+  "SZSE_B": 23,
+  "B股": 13
+ },
+ "sme_intervals": 973,
+ "list_date_missing_start_blank": 0
+}
