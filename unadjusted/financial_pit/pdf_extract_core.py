@@ -52,6 +52,18 @@ FIELDS = {
     '归属于：本行股东', '归属于:本行股东', '归属于：母公司股东', '归属于：本公司股东']),
  'TOTAL_EQUITY': ('balance', ['所有者权益合计', '股东权益合计', '所有者权益（或股东权益）合计',
     '所有者权益总计', '股东权益总计', '所有者权益（或股东权益）总计']),
+ # INVENTORY: exact-label match only (see _alias_match): '存货跌价准备' /
+ # '存货周转率' etc. are rejected because the char after the alias is not a
+ # digit/dash/paren. Banks have no 存货 row -> field absent (NA), never 0.
+ 'INVENTORY': ('balance', ['存货']),
+ # TOTAL_SHARES is the balance-sheet share-capital AMOUNT in yuan
+ # (实收资本（或股本）/股本/实收资本), NOT an independently verified share
+ # count: it equals the share count only when par value is 1 yuan/share.
+ # Alias order matters: the long form first; '股本溢价' is rejected by
+ # _alias_match (char after 股本 is 溢), and the equity-change-statement
+ # header row is outside the balance section (END_RE). Parent-company
+ # balance sheets are scope='parent' cells and never feed the wide view.
+ 'TOTAL_SHARES': ('balance', ['实收资本（或股本）', '股本', '实收资本']),
  'NOTES_PAYABLE': ('balance', ['应付票据']),
  'ACCOUNTS_PAYABLE': ('balance', ['应付账款']),
  'NOTES_ACCOUNTS_PAYABLE': ('balance', ['应付票据及应付账款', '应付票据和应付账款']),
@@ -69,6 +81,12 @@ FIELDS = {
     '购建固定资产、无形资产和其它长期资产支付的现金', '购建固定资产、无形资产和其他长期资产所支付的现金',
     '购建固定资产、无形资产及其他长期资产支付的现金', '购建固定资产、无形资产和其他长期资产支付现金',
     '购置固定资产、无形资产和其他长期资产支付的现金']),
+}
+# per-field caveat flags stamped on every cell of the field at finalize
+FIELD_FLAGS = {
+ # share-capital amount in yuan; == share count only at 1 yuan par value,
+ # not an independently verified total share count
+ 'TOTAL_SHARES': 'share_capital_amount_yuan_not_verified_share_count',
 }
 # summary/indicator rows that may carry prior adjusted/unadjusted columns
 INDICATOR_FIELDS = ['PARENT_NETPROFIT_DEDUCTED', 'PARENT_NETPROFIT', 'NETCASH_OPERATE',
@@ -565,15 +583,18 @@ def _alias_match(line, alias):
         if a0 not in '0123456789-－—–（(:：' and not after.startswith(('（净', '(净亏损', '（亏损', '（元', '附注')) \
                 and not re.match(r'^[一二三四五六七八九十]+、', after):
             return None
-        # （百万元）-style row unit is allowed, other parenthetical label
-        # continuations that change the item are not
+        # （百万元）-style row unit and （七）/（三十四）-style note refs are
+        # allowed; other parenthetical label continuations that change the
+        # item (e.g. 股本（优先股）) are not
         if a0 == '（' and not re.match(r'（(?:' + _CUR_ALT + r')?(?:' + _UNIT_ALT + r')）', after) \
+                and not re.match(r'[（(](?:附注|注释|注)?(?:[一二三四五六七八九十百]+|\d+)[）)]', after) \
                 and not after.startswith(('（净', '（亏损', '（元')):
             return None
     end_idx = pos + len(alias)
     if end_idx < len(nospace) and nospace[end_idx] in '（(':
         seg = nospace[end_idx:end_idx + 24]
-        if re.match(r'[（(][^）)]*(?:号填列|净亏损|亏损总额|以)', seg):
+        if re.match(r'[（(](?:附注|注释|注)?(?:[一二三四五六七八九十百]+|\d+)[）)]', seg) \
+                or re.match(r'[（(][^）)]*(?:号填列|净亏损|亏损总额|以)', seg):
             close = max(nospace.find('）', end_idx), nospace.find(')', end_idx))
             if close > end_idx:
                 end_idx = close + 1  # skip （净亏损以"－"号填列） label dash
@@ -608,12 +629,23 @@ def extract_cells(text, default_period=None, expected_periods=None, meta=None):
     # a later repeated consolidated statement (e.g. IFRS appendix) is a
     # duplicate section: cells retained, wide view prefers the primary.
     seen_primary = set()
+    bare_scope = {}
     for sec in sections:
         if sec['period'] is None:
             continue
         key0 = (sec['stmt'], sec['period'], sec.get('single', False))
-        if sec.get('bare') and key0 in seen_primary:
-            sec['scope'] = 'parent'
+        if sec.get('bare'):
+            # a bare-titled continuation page inherits the scope of the
+            # bare table it continues (e.g. bank 资产负债表 + 资产负债表(续)
+            # is one consolidated table); only a fresh bare table after a
+            # primary consolidated one is the parent-company table
+            if sec['continued'] and key0 in bare_scope:
+                sec['scope'] = bare_scope[key0]
+            elif key0 in seen_primary:
+                sec['scope'] = 'parent'
+            bare_scope[key0] = sec['scope']
+            if sec['scope'] == 'consolidated' and not sec['continued']:
+                seen_primary.add(key0)
         elif sec['scope'] == 'consolidated' and not sec['continued']:
             if key0 in seen_primary:
                 sec['duplicate_section'] = True
@@ -1083,6 +1115,9 @@ def _norm_decls(decls):
 def _finalize_cells(cells):
     for cell in cells:
         flags = cell['flags']
+        caveat = FIELD_FLAGS.get(cell['field'])
+        if caveat and caveat not in flags:
+            flags.append(caveat)
         decls = set()
         if cell.get('_row_unit'):
             decls = {cell['_row_unit']}
@@ -1384,12 +1419,22 @@ def pit_snapshot(rows, as_of, trading_days=None):
         latest_date = max(r['announcement_date'] for _, r in usable)
         latest = [r for _, r in usable if r['announcement_date'] == latest_date]
         if len(latest) > 1:
-            # unorderable same-day versions with conflicting values: unknown
+            # unorderable same-day versions: NaN is missing, not a value.
+            # An unparsed correction in the group blocks everything
+            # (fail closed) unless pairing evidence is supplied upstream.
             merged = dict(latest[0])
-            for f in FIELDS:
-                vals = {r.get(f) for r in latest if r.get(f) is not None}
-                merged[f] = vals.pop() if len(vals) == 1 else None
-            merged['flags'] = 'same_day_multiversion_unorderable'
+            def _present(v):
+                return v is not None and not (isinstance(v, float) and v != v)
+            if any(r.get('version_event') == 'correction'
+                   and not r.get('correction_parsed') for r in latest):
+                for f in FIELDS:
+                    merged[f] = None
+                merged['flags'] = 'same_day_unparsed_correction_blocks_all'
+            else:
+                for f in FIELDS:
+                    vals = {r.get(f) for r in latest if _present(r.get(f))}
+                    merged[f] = vals.pop() if len(vals) == 1 else None
+                merged['flags'] = 'same_day_multiversion_unorderable'
             out[key] = _strip_lookahead(merged)
             continue
         r = latest[0]

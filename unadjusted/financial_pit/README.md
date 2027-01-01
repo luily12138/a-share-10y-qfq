@@ -82,3 +82,12 @@ PIT 使用：按 `announcement_date <= 交易日` 取当时最新 `version_seq`�
 - 产物：financial_pit_batch1_v2.parquet/csv（宽表）、financial_pit_batch1_v2_cells.parquet（伴随长表：code/announcement_id/date/report_period/period_start/end/scope/statement_type/page_num/table_id/row_label/column_label/column_index/printed_token/original_unit/currency/scale_to_cny/value_yuan/value_status/adjustment_basis/version_event/source_file_sha256）、batch1_v2_stats.json（覆盖/填充/扫描/SHA256）。
 - 结果：ok 1532、no_consolidated 86（含 600028 2018H1 扫描版无文本层）、correction_parsed 2 行（000010 Q1/H1）、correction_unparsed 42 行（保留未知、PIT 阻断回退）。锚点 600028 四项百万元精确、600029 累计 4175/16457/248935 百万及上年 CFO 调整前 17163/后 17124 分开、000557 CFO 30,738,092.89 防放大、000010 合同负债更正前后拆期，单测 15/15。
 - 全批次扫描与分层盲抽见 batch1_v2_stats.json / batch1_v2_blind_summary.json。
+
+## Batch1 v3 重抽（2027-01-01，luily 拍板重抽不留空）
+
+- 口径：同 60 家，选集 1,776 份（定期 1,632 + 修订 48 + 更正 96），报告期 2016–2022、公告日 ≤2023-06-30（纳入 2022 年报 62 行与 2023 年更正；公告日 >2022-12-31 共 67 行）。防未来靠查询层门控：开发快照冻结 `announcement_date <= 2022-12-31`，取数用 `available_at_close`（首个 >公告日交易日，收盘后可知）/`earliest_trade_open_date`（其下一交易日开盘），**废止 v1「announcement_date <= 交易日取最新」口径**（会泄漏 1–2 个交易日）。公告时刻只有日精度（`announcement_timestamp_precision=day`），不伪造时分。
+- 字段 25 个：新增 `INVENTORY` 存货（填充 1,345/1,777）、`TOTAL_SHARES` 报表股本金额元（填充 1,434；面值 1 元时数值=股数，带 flag `share_capital_amount_yuan_not_verified_share_count`，非独立核实股数）。解析器修复中文数字附注号（存货（七））与裸标题续页 scope 继承，单测 23/23。
+- 更正：97 行（parsed 2、unparsed 95）；无报告期更正一并纳入，影响期不明 52 行 `report_period=NA + blocks_prior_scope=unknown_period`，不猜不丢；未解析更正 `blocks_prior_scope=all` 阻断回退旧值。原始首次披露与每次更正分行保留实际公告日/原件 url/announcement_id，绝不用最新修订值回填，无法核实留 NA。
+- PIT 列：`available_at_close`、`earliest_trade_open_date`、`same_day_group_size`（同日多版 47 组，顺序不明 fail-closed）、`row_id`；无 version_seq/superseded_by 等后视字段。`pit_snapshot` NaN 合并 bug 已修，同日组含未解析更正全字段阻断。
+- 结果：1,777 行，ok 1,590 / no_consolidated 90；cells 145,138，token×单位不一致 0、疑漏乘 0、期间不符 0；资产恒等式 1,410/1,421 通过。产物 `financial_pit_batch1_v3.parquet/csv`、`financial_pit_batch1_v3_cells.parquet`、`batch1_v3_stats.json`（含 SHA256）、`fetch_pit_v3.py`/`build_pit_v3.py`（通用分批：`--offset 60 --n-companies 60 --out-prefix batch2_v3` 续跑主板剩余）。
+- 主板剩余：3,055 家 / 51 批，双门槛口径 77,604 份、v3 口径约 80,985 份+无报告期更正，总工时约 32–83 小时（实测 Batch1 v3 约 0.5 份/秒），分批推送不等待全部完成。

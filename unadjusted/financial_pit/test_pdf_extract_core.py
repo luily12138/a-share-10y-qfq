@@ -233,6 +233,124 @@ def test_pit_double_gate_and_unparsed_correction_blocks_fallback():
     snap = pit_snapshot(rows, '2024-06-01')
     assert ('000010', '2023-12-31') not in snap  # outside 2016-2022 gate
 
+# ---- INVENTORY / TOTAL_SHARES (added 2027-01-01)
+def inv_shares_text(rows, unit='单位：元'):
+    return '\n'.join([
+        '合并资产负债表', '于2018年12月31日', unit,
+        hdr(['2018年12月31日', '2017年12月31日'], ends=(50, 70)),
+        row('资产总计', ['1,000,000', '900,000'], ends=(50, 70)),
+    ] + rows + [
+        row('负债合计', ['600,000', '550,000'], ends=(50, 70)),
+        row('所有者权益合计', ['400,000', '350,000'], ends=(50, 70)),
+    ])
+
+def test_inventory_and_total_shares_basic_no_provision_or_premium():
+    # 存货跌价准备 / 股本溢价 sit next to the target rows and must not be
+    # taken for 存货 / 股本 (exact-label match, trailing char rejected)
+    text = inv_shares_text([
+        row('存货跌价准备', ['999', '888'], ends=(50, 70)),
+        row('存货', ['12,345', '10,000'], ends=(50, 70)),
+        row('实收资本（或股本）', ['5,000,000', '5,000,000'], ends=(50, 70)),
+        row('股本溢价', ['777', '777'], ends=(50, 70)),
+    ])
+    w = extract_text(text, '2018-12-31', {'2018-12-31'})
+    r = w['2018-12-31']
+    assert r['INVENTORY'] == 12345
+    assert r['TOTAL_SHARES'] == 5000000
+    assert '存货' in r['_raw']['INVENTORY']
+    # share-capital amount caveat flag must ride along
+    assert 'share_capital_amount_yuan_not_verified_share_count' \
+        in r['_flags']['TOTAL_SHARES']
+
+def test_total_shares_alias_variants_and_unit_scale():
+    for alias in ['实收资本（或股本）', '股本', '实收资本']:
+        text = inv_shares_text([
+            row(alias, ['321', '300'], ends=(50, 70)),
+        ], unit='单位：万元')
+        w = extract_text(text, '2018-12-31', {'2018-12-31'})
+        # 万元列示 -> yuan amount (321万), proving it is an amount, not shares
+        assert w['2018-12-31']['TOTAL_SHARES'] == 321 * 10000, alias
+
+def test_provision_and_premium_only_rows_are_na():
+    text = inv_shares_text([
+        row('存货跌价准备', ['999', '888'], ends=(50, 70)),
+        row('股本溢价', ['777', '777'], ends=(50, 70)),
+    ])
+    r = extract_text(text, '2018-12-31', {'2018-12-31'})['2018-12-31']
+    assert 'INVENTORY' not in r
+    assert 'TOTAL_SHARES' not in r
+
+def test_bank_balance_no_inventory_is_na_shares_present():
+    text = inv_shares_text([
+        row('股本', ['19,405,918', '19,405,918'], ends=(50, 70)),
+        row('资本公积', ['100,000', '100,000'], ends=(50, 70)),
+    ])
+    r = extract_text(text, '2018-12-31', {'2018-12-31'})['2018-12-31']
+    assert 'INVENTORY' not in r  # NA, never fabricated 0
+    assert r['TOTAL_SHARES'] == 19405918
+
+def test_parent_and_equity_change_tables_not_used():
+    text = inv_shares_text([
+        row('存货', ['12,345', '10,000'], ends=(50, 70)),
+        row('实收资本（或股本）', ['5,000,000', '5,000,000'], ends=(50, 70)),
+    ]) + '\n' + '\n'.join([
+        '母公司资产负债表', '于2018年12月31日', '单位：元',
+        hdr(['2018年12月31日', '2017年12月31日'], ends=(50, 70)),
+        row('存货', ['1,111', '1,000'], ends=(50, 70)),
+        row('实收资本（或股本）', ['9,999,999', '9,999,999'], ends=(50, 70)),
+        row('资产总计', ['2,000,000', '1,900,000'], ends=(50, 70)),
+        '合并所有者权益变动表',
+        row('实收资本（或股本）', ['8,888,888', '8,888,888'], ends=(50, 70)),
+    ])
+    r = extract_text(text, '2018-12-31', {'2018-12-31'})['2018-12-31']
+    assert r['INVENTORY'] == 12345
+    assert r['TOTAL_SHARES'] == 5000000
+
+def test_chinese_numeral_note_ref_after_label():
+    # 000021-style: 存货 （七） / 股本 （三十四） note refs must not reject the row
+    text = inv_shares_text([
+        row('存货 （七）', ['3,545,483', '2,367,356'], ends=(50, 70)),
+        row('股本 （三十四）', ['1,560,588', '1,471,259'], ends=(50, 70)),
+    ])
+    r = extract_text(text, '2018-12-31', {'2018-12-31'})['2018-12-31']
+    assert r['INVENTORY'] == 3545483
+    assert r['TOTAL_SHARES'] == 1560588
+
+def test_bare_title_continuation_inherits_consolidated_scope():
+    # bank-style bare 资产负债表 + 资产负债表(续): one consolidated table,
+    # equity rows on the continuation page are not parent-company rows
+    text = '\n'.join([
+        '资产负债表', '2018年12月31日', '单位：百万元',
+        hdr(['2018年12月31日', '2017年12月31日'], ends=(50, 70)),
+        row('资产总计', ['3,939,070', '3,418,592'], ends=(50, 70)),
+        '\f资产负债表(续)', '2018年12月31日', '单位：百万元',
+        hdr(['2018年12月31日', '2017年12月31日'], ends=(50, 70)),
+        row('负债合计', ['3,626,087', '3,178,550'], ends=(50, 70)),
+        row('股本', ['19,406', '17,170'], ends=(50, 70)),
+        row('股东权益合计', ['312,983', '240,042'], ends=(50, 70)),
+    ])
+    r = extract_text(text, '2018-12-31', {'2018-12-31'})['2018-12-31']
+    assert r['TOTAL_SHARES'] == 19406 * 1_000_000
+    assert r['TOTAL_LIABILITIES'] == 3626087 * 1_000_000
+    assert 'INVENTORY' not in r
+
+def test_bare_parent_table_and_its_continuation_stay_parent():
+    text = inv_shares_text([
+        row('存货', ['12,345', '10,000'], ends=(50, 70)),
+        row('股本', ['5,000,000', '5,000,000'], ends=(50, 70)),
+    ]) + '\n' + '\n'.join([
+        '资产负债表', '2018年12月31日', '单位：元',
+        hdr(['2018年12月31日', '2017年12月31日'], ends=(50, 70)),
+        row('资产总计', ['2,000,000', '1,900,000'], ends=(50, 70)),
+        '\f资产负债表(续)', '2018年12月31日', '单位：元',
+        hdr(['2018年12月31日', '2017年12月31日'], ends=(50, 70)),
+        row('股本', ['9,999,999', '9,999,999'], ends=(50, 70)),
+        row('负债合计', ['1,200,000', '1,100,000'], ends=(50, 70)),
+    ])
+    r = extract_text(text, '2018-12-31', {'2018-12-31'})['2018-12-31']
+    assert r['TOTAL_SHARES'] == 5000000
+    assert r['TOTAL_LIABILITIES'] == 600000
+
 if __name__ == '__main__':
     fns = [v for k, v in sorted(globals().items()) if k.startswith('test_')]
     for fn in fns:
