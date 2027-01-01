@@ -266,7 +266,7 @@ def stage2():
                 for _, x in t.iterrows():
                     dcol = [c for c in t.columns if "拆分折算日" in str(c)]
                     rcol = [c for c in t.columns if "拆分折算比例" in str(c) or "折算比例" in str(c)]
-                    if not dcol: continue
+                    if not dcol or "暂无" in str(x[dcol[0]]): continue
                     ratio_txt = str(x[rcol[0]]) if rcol else ""
                     mm = re.search(r"1\s*[:：]\s*([\d.]+)", ratio_txt)
                     ev.append(dict(code=code, symbol=sym(code), name=name, category=cat,
@@ -309,7 +309,8 @@ def stage2():
                 source="eastmoney_pingzhongdata_millionCopiesIncome" if code != "511880"
                        else "eastmoney_pingzhongdata_netWorthTrend_income_blank_annual_dividend"))
         print("money", code, len(dates), dates[:1], dates[-1:], flush=True)
-    mi = pd.DataFrame(rows).sort_values(["date","code"]).reset_index(drop=True)
+    mi = pd.DataFrame(rows)
+    mi = mi[mi.date <= "2026-12-31"].sort_values(["date","code"]).reset_index(drop=True)  # clip holiday accrual rows past window
     os.makedirs(f"{OUT}/money_income_by_year", exist_ok=True)
     for y, g in mi.groupby(mi.date.str[:4]):
         g.to_parquet(f"{OUT}/money_income_by_year/money_income_{y}.parquet", index=False)

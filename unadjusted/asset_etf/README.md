@@ -18,7 +18,20 @@
   无免费批量停牌源实测通过，is_suspended 不推断、留空。回测成交判定用 volume>0 / 有 bar。
 - `trading_rules.csv`：三类×沪深，T+0 当日回转、最小 100 份、tick 0.001 元、涨跌幅 10%，附官方链接。
 - `close_diff_sina_tencent.csv`：新浪与腾讯收盘差 >0.005 元的 24 行清单。
-- `asset_etf_events.csv`、`money_income_by_year/`：分红/拆分与货币万份收益（第二批）。
+- `asset_etf_events.csv`：94 条（天天基金 fhsp 页，退市只可查）。现金分红 41 条
+  （国债 27：511010×8/511020×5/511090×5/511130×3/511260×6；货币 511880 年结转×14；黄金 0），
+  列 record/ex/pay_date、cash_per_share（元/份）；份额折算 53 条含 split_ratio，
+  其中交易期内折算 5 条（159830/159934/518600/518680/518800，2024-2026，比例约 0.94-0.96，
+  不复权价当日跳变须处理），其余为上市前初始折算。
+  **511880 除息语义**：fhsp ex_date 当日收盘仍含息、次一交易日才跌回约 100.1（14 次全史逐条核对一致），
+  回测扣减时点以价格跳变日（ex_date 次一交易日）为准，勿在 ex_date 当日扣。
+- `money_income_by_year/money_income_YYYY.parquet`：2012-2026 按年 97,993 行，货币 30 只全覆盖（含退市 3 只）。
+  列 date,symbol,code,income_per_10k_cny（每万份收益，元）,seven_day_yield_pct,nav_unit,settlement_type,source。
+  源为东财 pingzhongdata（与 lsjz 接口抽查逐日一致）；含周末/假期计提行，假期后首行含多日累计
+  （最大值 20.99 元为假期累计，非单日），与交易日对齐须按计提日处理、不可简单过滤假期行。
+  日结转型价格恒≈100 不含收益，收益靠本表转份额建模；511880 为年结转型，income 留空、
+  nav_unit 为单位净值、收益走分红事件。511770 有 1 行负收益（2019-10-09，-0.0302 元）为源原值保留。
+  起始日为基金成立后计提日（早于上市交易日），回测须以 first_trade_date 截断可交易区间。
 - `fetch_asset_etf.py`（阶段 1/1b/2）、`stage1_stats.json`、`stage2_stats.json`、`SHA256SUMS.txt`。
 
 ## 来源与合并口径（差异校验）

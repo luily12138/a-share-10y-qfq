@@ -1,0 +1,16 @@
+{
+ "stage": 2,
+ "event_rows": 94,
+ "events_by_type": {
+  "('gold', 'share_split_fold')": 19,
+  "('gov_bond', 'cash_dividend')": 27,
+  "('gov_bond', 'share_split_fold')": 11,
+  "('money', 'cash_dividend')": 14,
+  "('money', 'share_split_fold')": 23
+ },
+ "money_income_rows": 97993,
+ "money_funds": 30,
+ "money_date_min": "2012-12-28",
+ "money_date_max": "2026-12-31",
+ "income_missing": 3347
+}
