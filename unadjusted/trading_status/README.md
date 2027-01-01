@@ -46,8 +46,9 @@ seDate=1990-01-01~2026-12-31（原检索仅 2015 年起且只查已有区间代�
   603963/900957 *ST；688086 *ST 2022-05-06 起、688555 *ST 2022-11-22 起；
   900951 多段状态机），32 只无公告判定非 ST（derived，吸收合并/面值退市为主），
   4 只窗前撤销判定非 ST；新增已知 any 行 59,748（其中 =1 共 1,866 行）。
-- 仍未知 3 只（状态链不完整，留空未估填）：600705 中航产融、000979 中弘退、
-  200054 建车B，共 4,812 行 any 未知。
+- ~~仍未知 3 只~~ 2027-01-01 已判定（见文末 P0可行项2）：600705/000979/200054
+  撤销公告 PDF 原文核对生效日均在 2016 前、其后无实施公告，窗口内非 ST，
+  4,812 行 any/star/other=0（derived 标注），退市日线 any 已知率 100%。
 
 ## 3. 异常参考价核查（`abnormal_reference_price_audit.csv/.parquet`，133 行）
 
@@ -74,7 +75,7 @@ OHLC 冲突 0。
 
 ## 仍未知清单
 
-1. 退市 ST 3 只 4,812 行（600705/000979/200054 状态链不完整）。
+1. ~~退市 ST 3 只 4,812 行~~ 2027-01-01 已判定非 ST（derived，见文末）。
 2. 熔断日官方收盘 58 行、恢复上市首日参考价 17 行（限价无限制，不影响限价列）。
 3. 002202 配股参考价 A 股分母口径待核（现名义值与 OHLC 一致，实际比例值不一致）。
 4. 8 只无公告非 ST 判定为 derived（无公告+价格旁证），非交易所逐日官方状态；
@@ -85,3 +86,15 @@ OHLC 冲突 0。
 scratch/ 内：fetch_cninfo_expanded.py（巨潮扩大检索）、fetch_abnormal_ann.py、
 fetch_abnormal_pdfs.py（公告 PDF 下载与 pdftotext）、build_all.py、build_abnormal.py；
 原始抓取 cninfo_expanded_raw/cninfo_extra_raw/abnormal_ann_raw.parquet 与 pdf/ 文本。
+
+## P0可行项2 退市ST未知3只判定 (2027-01-01)
+巨潮全历史(1990-2026)检索「风险警示/特别处理」+撤销公告PDF原文(pdftotext)核对:
+600705 撤销其他风险警示 2013-02-06 复牌生效(公告62108740, 简称ST航投->中航投资);
+000979 撤销退市风险警示 2010-03-17 生效(57690535, *ST科苑->科苑集团, 且不存
+在其他特别处理情形); 200054 撤销退市及其他风险警示 2014-05-22 生效(64046923,
+*ST建摩B->建摩B)。三只撤销后至退市无实施公告(脚本断言), 2016+窗口内非ST,
+basis=derived_cninfo_revocation_pdf_no_later_implementation_window_non_st。
+回填 delisting_period_daily_status 4,812行 any/star/other=0, any已知
+420,618/420,618=100%; delisting_period_status.st_determination 与
+audit/delisted_st_status.csv 同步。证据 st_unknown3_evidence.csv, 脚本
+resolve_st_unknown3.py。
