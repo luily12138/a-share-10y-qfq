@@ -1,0 +1,102 @@
+symbol,code,name,exchange,board,list_date,delist_date,status,source,delist_date_basis,fetch_status,daily_rows,first_bar,last_bar
+sz000003,000003,PT金田Ａ,SZ,SZSE_MAIN,1991-01-14,2002-06-14,delisted,akshare_szse_delist,,ok,2578,1991-01-02,2002-04-26
+sz000013,000013,*ST石化A,SZ,SZSE_MAIN,1992-05-06,2004-09-20,delisted,akshare_szse_delist,,ok,2915,1992-05-06,2004-04-28
+sz000015,000015,PT中浩Ａ,SZ,SZSE_MAIN,1992-06-25,2001-10-25,delisted,akshare_szse_delist,,ok,1981,1992-06-25,2001-06-08
+sz000024,000024,招商地产,SZ,SZSE_MAIN,1993-06-07,2015-12-30,delisted,akshare_szse_delist,,ok,5212,1993-06-07,2015-12-07
+sz000047,000047,ST 中 侨,SZ,SZSE_MAIN,1994-10-21,2003-05-30,delisted,akshare_szse_delist,,ok,1811,1994-10-21,2002-04-29
+sz000405,000405,ST 鑫 光,SZ,SZSE_MAIN,1996-06-20,2004-03-19,delisted,akshare_szse_delist,,ok,1638,1996-06-20,2003-04-25
+sz000406,000406,大明退市,SZ,SZSE_MAIN,1996-06-28,2006-04-21,delisted,akshare_szse_delist,,ok,2338,1996-06-28,2006-04-06
+sz000412,000412,ST 五 环,SZ,SZSE_MAIN,1996-07-15,2003-09-19,delisted,akshare_szse_delist,,ok,1627,1996-07-15,2003-04-25
+sz000508,000508,琼民源Ａ,SZ,SZSE_MAIN,1993-04-30,1999-07-12,delisted,akshare_szse_delist,,ok,943,1993-04-30,1997-02-28
+sz000515,000515,攀渝钛业,SZ,SZSE_MAIN,1993-07-12,2009-05-06,delisted,akshare_szse_delist,,ok,3180,1993-07-12,2009-04-23
+sz000522,000522,白云山Ａ,SZ,SZSE_MAIN,1993-11-08,2013-04-26,delisted,akshare_szse_delist,,ok,4526,1993-11-08,2013-03-13
+sz000527,000527,美的电器,SZ,SZSE_MAIN,1993-11-12,2013-09-18,delisted,akshare_szse_delist,,ok,4538,1993-11-12,2013-08-14
+sz000535,000535,*ST 猴王,SZ,SZSE_MAIN,1993-11-30,2005-09-21,delisted,akshare_szse_delist,,ok,2726,1993-11-30,2005-04-29
+sz000542,000542,TCL 通讯,SZ,SZSE_MAIN,1993-12-01,2004-01-13,delisted,akshare_szse_delist,,ok,2421,1993-12-01,2004-01-06
+sz000549,000549,S 湘火炬,SZ,SZSE_MAIN,1993-12-20,2007-04-27,delisted,akshare_szse_delist,,ok,3052,1993-12-20,2006-12-18
+sz000556,000556,PT 南 洋,SZ,SZSE_MAIN,1994-05-25,2002-06-03,delisted,akshare_szse_delist,,ok,1696,1994-05-25,2002-04-26
+sz000562,000562,宏源证券,SZ,SZSE_MAIN,1994-02-02,2015-01-26,delisted,akshare_szse_delist,,ok,4776,1994-02-02,2014-12-09
+sz000569,000569,长城股份,SZ,SZSE_MAIN,1994-04-25,2009-05-06,delisted,akshare_szse_delist,,ok,3503,1994-04-25,2009-04-23
+sz000578,000578,盐湖集团,SZ,SZSE_MAIN,1995-03-03,2011-03-22,delisted,akshare_szse_delist,,ok,3380,1995-03-03,2011-02-18
+sz000583,000583,*ST 托普,SZ,SZSE_MAIN,1995-11-01,2007-05-21,delisted,akshare_szse_delist,,ok,2504,1995-11-01,2006-04-19
+sz000588,000588,PT粤金曼,SZ,SZSE_MAIN,1996-01-23,2001-06-16,delisted,akshare_szse_delist,,ok,1264,1996-01-23,2001-06-01
+sz000594,000594,国恒退,SZ,SZSE_MAIN,1996-03-20,2015-07-13,delisted,akshare_szse_delist,,ok,4261,1996-03-20,2015-07-10
+sz000602,000602,金马退市,SZ,SZSE_MAIN,1996-08-19,2013-08-14,delisted,akshare_szse_delist,,ok,3825,1996-08-19,2013-07-18
+sz000618,000618,吉化退市,SZ,SZSE_MAIN,1996-10-15,2006-02-20,delisted,akshare_szse_delist,,ok,2114,1996-10-15,2006-02-10
+sz000621,000621,*ST 比特,SZ,SZSE_MAIN,1996-11-05,2004-09-27,delisted,akshare_szse_delist,,ok,1778,1996-11-05,2004-04-16
+sz000653,000653,ST 九 州,SZ,SZSE_MAIN,1996-11-26,2002-09-13,delisted,akshare_szse_delist,,ok,1277,1996-11-26,2002-04-10
+sz000658,000658,ST 海 洋,SZ,SZSE_MAIN,1996-12-18,2002-09-20,delisted,akshare_szse_delist,,ok,1262,1996-12-18,2002-04-12
+sz000660,000660,*ST 南华,SZ,SZSE_MAIN,1996-12-09,2004-09-13,delisted,akshare_szse_delist,,ok,1759,1996-12-09,2004-04-21
+sz000675,000675,ST 银 山,SZ,SZSE_MAIN,1996-12-26,2002-08-20,delisted,akshare_szse_delist,,ok,1270,1996-12-26,2002-04-23
+sz000689,000689,ST 宏 业,SZ,SZSE_MAIN,1996-12-31,2002-09-05,delisted,akshare_szse_delist,,ok,1258,1996-12-31,2002-04-18
+sz000699,000699,*ST 佳纸,SZ,SZSE_MAIN,1997-03-10,2007-04-04,delisted,akshare_szse_delist,,ok,2193,1997-03-10,2006-04-28
+sz000730,000730,*ST 环保,SZ,SZSE_MAIN,1997-05-22,2004-09-24,delisted,akshare_szse_delist,,ok,1624,1997-05-22,2004-03-12
+sz000763,000763,锦化退市,SZ,SZSE_MAIN,1997-09-15,2006-01-04,delisted,akshare_szse_delist,,ok,1974,1997-09-15,2005-12-14
+sz000765,000765,*ST 华信,SZ,SZSE_MAIN,1997-11-03,2005-07-04,delisted,akshare_szse_delist,,ok,1512,1997-11-03,2004-03-08
+sz000769,000769,*ST 大菲,SZ,SZSE_MAIN,1997-05-30,2005-09-21,delisted,akshare_szse_delist,,ok,1892,1997-05-30,2005-04-29
+sz000787,000787,*ST 创智,SZ,SZSE_MAIN,1997-06-26,2013-02-08,delisted,akshare_szse_delist,,ok,2331,1997-06-26,2007-04-27
+sz000805,000805,*ST炎黄,SZ,SZSE_MAIN,1998-05-29,2013-03-27,delisted,akshare_szse_delist,,ok,1886,1998-05-29,2006-04-28
+sz000817,000817,辽油退市,SZ,SZSE_MAIN,1998-05-28,2006-01-04,delisted,akshare_szse_delist,,ok,1811,1998-05-28,2005-12-14
+sz000827,000827,*ST 长兴,SZ,SZSE_MAIN,1998-10-16,2005-09-21,delisted,akshare_szse_delist,,ok,1544,1998-10-16,2005-04-28
+sz000832,000832,*ST 龙涤,SZ,SZSE_MAIN,1998-08-25,2006-06-29,delisted,akshare_szse_delist,,ok,1599,1998-08-25,2005-04-29
+sz000866,000866,扬子退市,SZ,SZSE_MAIN,1998-05-12,2006-04-21,delisted,akshare_szse_delist,,ok,1893,1998-05-12,2006-04-06
+sz000956,000956,中原退市,SZ,SZSE_MAIN,1999-11-10,2006-04-21,delisted,akshare_szse_delist,,ok,1517,1999-11-10,2006-04-06
+sz200002,200002,万  科Ｂ,SZ,SZSE_MAIN,1993-05-28,2014-06-19,delisted,akshare_szse_delist,,ok,4701,1993-05-28,2014-06-03
+sz200003,200003,PT金田Ｂ,SZ,SZSE_MAIN,1993-06-29,2002-06-14,delisted,akshare_szse_delist,,ok,1613,1993-07-02,2002-04-26
+sz200013,200013,*ST石化B,SZ,SZSE_MAIN,1992-05-06,2004-09-20,delisted,akshare_szse_delist,,ok,2268,1992-05-06,2004-04-28
+sz200015,200015,PT中浩Ｂ,SZ,SZSE_MAIN,1992-06-25,2001-10-25,delisted,akshare_szse_delist,,ok,1480,1992-06-25,2001-06-08
+sz200024,200024,招商局Ｂ,SZ,SZSE_MAIN,1993-06-07,2015-12-11,delisted,akshare_szse_delist,,ok,4994,1993-06-07,2015-12-07
+sz200039,200039,中  集Ｂ,SZ,SZSE_MAIN,1994-03-23,2012-12-14,delisted,akshare_szse_delist,,ok,4141,1994-03-23,2012-11-29
+sz200041,200041,*ST本实B,SZ,SZSE_MAIN,1994-05-30,2009-12-04,delisted,akshare_szse_delist,,ok,2409,1994-05-30,2006-08-30
+sz200057,200057,*ST大洋B,SZ,SZSE_MAIN,1995-12-21,2005-09-21,delisted,akshare_szse_delist,,ok,2175,1995-12-21,2005-04-29
+sz200513,200513,丽  珠Ｂ,SZ,SZSE_MAIN,1993-07-20,2014-01-10,delisted,akshare_szse_delist,,ok,4426,1993-07-20,2013-12-20
+sz200770,200770,武锅B退,SZ,SZSE_MAIN,1998-04-15,2015-07-13,delisted,akshare_szse_delist,,ok,3053,1998-04-15,2015-07-10
+sz300186,300186,大华农,SZ,ChiNext,2011-03-08,2015-11-02,delisted,akshare_szse_delist,,ok,1030,2011-03-08,2015-10-16
+sh600001,600001,邯郸钢铁,SH,SSE_MAIN,1998-01-22,2009-12-29,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2752,1998-01-22,2009-12-15
+sh600002,600002,齐鲁退市,SH,SSE_MAIN,1998-04-08,2006-04-24,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1912,1998-04-08,2006-04-06
+sh600003,600003,ST东北高,SH,SSE_MAIN,1999-08-10,2010-02-26,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2250,1999-08-10,2009-03-13
+sh600065,600065,*ST联 谊,SH,SSE_MAIN,1997-05-23,2007-12-13,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2085,1997-05-23,2006-02-21
+sh600087,600087,退市长油,SH,SSE_MAIN,1997-06-12,2014-06-05,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,3804,1997-06-12,2014-06-04
+sh600092,600092,*ST精 密,SH,SSE_MAIN,1997-06-26,2006-11-30,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2159,1997-06-26,2006-08-31
+sh600102,600102,莱钢股份,SH,SSE_MAIN,1997-08-28,2012-02-28,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,3177,1997-08-28,2012-02-08
+sh600181,600181,*ST云 大,SH,SSE_MAIN,1998-09-28,2007-06-01,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1797,1998-09-28,2006-04-28
+sh600205,600205,S山东铝,SH,SSE_MAIN,1999-06-30,2007-04-30,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1765,1999-06-30,2007-01-09
+sh600253,600253,天方药业,SH,SSE_MAIN,2000-12-27,2013-07-15,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2807,2000-12-27,2013-06-06
+sh600263,600263,路桥建设,SH,SSE_MAIN,2000-07-25,2012-03-01,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2568,2000-07-25,2012-02-20
+sh600286,600286,*ST国 瓷,SH,SSE_MAIN,1999-12-09,2007-05-31,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1514,1999-12-09,2006-04-28
+sh600296,600296,S兰铝,SH,SSE_MAIN,2000-07-19,2007-04-30,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1528,2000-07-19,2007-01-09
+sh600357,600357,承德钒钛,SH,SSE_MAIN,2002-09-06,2009-12-29,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1633,2002-09-06,2009-12-15
+sh600472,600472,包头铝业,SH,SSE_MAIN,2005-05-09,2007-12-26,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,597,2005-05-09,2007-12-20
+sh600553,600553,太行水泥,SH,SSE_MAIN,2002-08-22,2011-02-18,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1944,2002-08-22,2011-02-01
+sh600591,600591,*ST上航,SH,SSE_MAIN,2002-10-11,2010-01-25,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1668,2002-10-11,2010-01-11
+sh600607,600607,上实医药,SH,SSE_MAIN,1992-03-27,2010-02-12,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,4204,1992-04-03,2010-02-03
+sh600625,600625,PT水  仙,SH,SSE_MAIN,1993-01-06,2001-04-25,delisted,akshare_sse_delist_suspend_date,suspend_listing_date_not_delist_date,ok,1795,1993-01-06,2000-04-28
+sh900931,900931,PT水仙B,SH,B股,1994-11-10,2001-04-25,delisted,akshare_sse_delist_suspend_date,suspend_listing_date_not_delist_date,ok,1246,1994-11-10,2000-04-28
+sh600627,600627,上电股份,SH,SSE_MAIN,1993-01-18,2008-11-26,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,3773,1993-01-18,2008-11-12
+sh600631,600631,百联股份,SH,SSE_MAIN,1993-02-19,2011-08-23,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,4193,1993-02-19,2011-08-04
+sh600632,600632,华联商厦,SH,SSE_MAIN,1993-02-19,2004-11-18,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2704,1993-02-19,2004-04-06
+sh600646,600646,ST国  嘉,SH,SSE_MAIN,1993-05-04,2003-09-23,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2423,1993-05-04,2003-04-29
+sh600659,600659,*ST花 雕,SH,SSE_MAIN,1993-05-28,2006-03-23,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,3017,1993-05-28,2005-12-30
+sh600669,600669,*ST鞍 成,SH,SSE_MAIN,1993-08-06,2004-09-15,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2564,1993-08-06,2004-03-18
+sh600670,600670,*ST斯 达,SH,SSE_MAIN,1993-08-09,2004-09-24,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2584,1993-08-09,2004-04-28
+sh600672,600672,*ST华 圣,SH,SSE_MAIN,1993-09-17,2005-08-05,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2792,1993-09-17,2005-04-27
+sh600700,600700,*ST数 码,SH,SSE_MAIN,1996-04-30,2005-09-20,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2151,1996-04-30,2005-04-25
+sh600709,600709,ST生  态,SH,SSE_MAIN,1996-06-18,2003-05-26,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1474,1996-06-18,2003-04-28
+sh600752,600752,*ST哈 慈,SH,SSE_MAIN,1996-09-25,2005-09-22,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2055,1996-09-25,2005-04-29
+sh600762,600762,*ST金 荔,SH,SSE_MAIN,1996-10-25,2007-11-20,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2232,1996-10-25,2006-04-28
+sh600772,600772,*ST龙 昌,SH,SSE_MAIN,1996-11-04,2006-11-30,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2317,1996-11-04,2006-08-31
+sh600786,600786,东锅退市,SH,SSE_MAIN,1996-12-27,2008-03-24,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2583,1996-12-27,2008-01-25
+sh600788,600788,*ST达 曼,SH,SSE_MAIN,1996-12-30,2005-03-25,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1879,1996-12-30,2004-12-31
+sh600799,600799,*ST龙 科,SH,SSE_MAIN,1997-04-16,2006-01-04,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1922,1997-04-16,2005-04-29
+sh600813,600813,ST鞍一工,SH,SSE_MAIN,1994-01-14,2002-09-16,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2008,1994-01-14,2002-04-26
+sh600832,600832,东方明珠,SH,SSE_MAIN,1994-02-24,2015-05-20,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,4962,1994-02-24,2015-04-29
+sh600840,600840,新湖创业,SH,SSE_MAIN,1994-03-11,2009-08-27,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,3535,1994-03-11,2009-07-31
+sh600842,600842,中西药业,SH,SSE_MAIN,1994-03-11,2010-02-12,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,3562,1994-03-11,2010-02-03
+sh600852,600852,*ST中 川,SH,SSE_MAIN,1994-04-04,2005-09-16,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2667,1994-04-04,2005-04-22
+sh600878,600878,*ST北 科,SH,SSE_MAIN,1995-10-13,2004-09-15,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2031,1995-10-13,2004-04-16
+sh600899,600899,*ST信 联,SH,SSE_MAIN,1996-04-26,2005-09-21,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,2096,1996-04-26,2005-01-19
+sh600991,600991,广汽长丰,SH,SSE_MAIN,2004-06-14,2012-03-20,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1674,2004-06-14,2012-03-06
+sh601268,601268,*ST二重,SH,SSE_MAIN,2010-02-02,2015-05-21,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1002,2010-02-02,2014-04-28
+sh601299,601299,中国北车,SH,SSE_MAIN,2009-12-29,2015-05-20,delisted,akshare_sse_delist_suspend_date+sse_delist_LIST_BOARD_20270101,suspend_listing_date_not_delist_date,ok,1226,2009-12-29,2015-05-06
+sh900949,900949,东电Ｂ股,SH,B股,1997-09-23,2013-11-07,delisted,akshare_sse_delist_suspend_date,suspend_listing_date_not_delist_date,ok,3786,1997-09-23,2013-10-22
+sh900950,900950,新城Ｂ股,SH,B股,1997-10-16,2015-11-23,delisted,akshare_sse_delist_suspend_date,suspend_listing_date_not_delist_date,ok,4113,1997-10-16,2015-11-02
