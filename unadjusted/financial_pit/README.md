@@ -91,3 +91,11 @@ PIT 使用：按 `announcement_date <= 交易日` 取当时最新 `version_seq`�
 - PIT 列：`available_at_close`、`earliest_trade_open_date`、`same_day_group_size`（同日多版 47 组，顺序不明 fail-closed）、`row_id`；无 version_seq/superseded_by 等后视字段。`pit_snapshot` NaN 合并 bug 已修，同日组含未解析更正全字段阻断。
 - 结果：1,777 行，ok 1,590 / no_consolidated 90；cells 145,138，token×单位不一致 0、疑漏乘 0、期间不符 0；资产恒等式 1,410/1,421 通过。产物 `financial_pit_batch1_v3.parquet/csv`、`financial_pit_batch1_v3_cells.parquet`、`batch1_v3_stats.json`（含 SHA256）、`fetch_pit_v3.py`/`build_pit_v3.py`（通用分批：`--offset 60 --n-companies 60 --out-prefix batch2_v3` 续跑主板剩余）。
 - 主板剩余：3,055 家 / 51 批，双门槛口径 77,604 份、v3 口径约 80,985 份+无报告期更正，总工时约 32–83 小时（实测 Batch1 v3 约 0.5 份/秒），分批推送不等待全部完成。
+
+## Batch2 v3（2027-01-01，offset 60 续跑主板剩余）
+
+- 口径与 Batch1 v3 完全一致：下 60 家（与 Batch1 零重叠，深沪交错确定序），选集 1,863 份、1,864 行，公告日 2016-03-31–2023-06-21（公告日 >2022-12-31 共 68 行，含 2022 年报 64 行），防未来靠 `available_at_close`/`earliest_trade_open_date` 门控，开发快照冻结 `announcement_date <= 2022-12-31`。抓取 1863/1863、fail=0。
+- 字段 25 个含 `INVENTORY`（填充 1,593/1,864，85.5%）、`TOTAL_SHARES`（1,590，85.3%，报表股本金额元口径同 Batch1 v3）；总资产填充 89.9%、营收总收入 83.7%、扣非归母 13.9%（低填充如实保留，未回填）。
+- 更正 93 行（parsed 2、unparsed 91，未解析阻断回退旧值）；无报告期行 49；同日多版 54 组 fail-closed；原始首次披露与每次更正分行保留实际公告日/原件 url/announcement_id，绝不用最新修订值回填，无法核实留 NA。extract_status：ok 1,747 / no_consolidated 24。
+- 校验：cells 162,618，token×单位不一致 0、疑漏乘 0、期间不符 0、非 CNY 0；资产恒等式 1,628/1,634 通过（6 行失败未逐条定性，保留原值）；unit_unknown cells 3,635、unit_conflict 10（置 NULL+flag 口径同 v3）。
+- 产物 `financial_pit_batch2_v3.parquet/csv`、`financial_pit_batch2_v3_cells.parquet`、`batch2_v3_companies.csv`、`batch2_v3_docs.csv`、`batch2_v3_stats.json`（含 SHA256）。累计覆盖 Batch1+2 共 120 家；主板剩余约 2,995 家按 `--offset 120 --n-companies 60 --out-prefix batch3_v3` 分批续跑推送。
