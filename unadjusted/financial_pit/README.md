@@ -99,3 +99,10 @@ PIT 使用：按 `announcement_date <= 交易日` 取当时最新 `version_seq`�
 - 更正 93 行（parsed 2、unparsed 91，未解析阻断回退旧值）；无报告期行 49；同日多版 54 组 fail-closed；原始首次披露与每次更正分行保留实际公告日/原件 url/announcement_id，绝不用最新修订值回填，无法核实留 NA。extract_status：ok 1,747 / no_consolidated 24。
 - 校验：cells 162,618，token×单位不一致 0、疑漏乘 0、期间不符 0、非 CNY 0；资产恒等式 1,628/1,634 通过（6 行失败未逐条定性，保留原值）；unit_unknown cells 3,635、unit_conflict 10（置 NULL+flag 口径同 v3）。
 - 产物 `financial_pit_batch2_v3.parquet/csv`、`financial_pit_batch2_v3_cells.parquet`、`batch2_v3_companies.csv`、`batch2_v3_docs.csv`、`batch2_v3_stats.json`（含 SHA256）。累计覆盖 Batch1+2 共 120 家；主板剩余约 2,995 家按 `--offset 120 --n-companies 60 --out-prefix batch3_v3` 分批续跑推送。
+
+## Batch3 v3（2027-01-01，offset 120 续跑）
+
+- 口径同 Batch1/2 v3：下 60 家（与前两批零重叠），选集 1,837 份全部抓取成功（首跑 2 份因 /tmp 满盘失败，改 TMPDIR 后断点补抓 fail=0），1,839 行，公告日 2016-03-15–2023-05-27（公告日 >2022-12-31 共 68 行，含 2022 年报 62 行）。后续批次抓取须设 TMPDIR 到工作区磁盘，/tmp 为 512MB tmpfs 易满。
+- 字段 25 个：`INVENTORY` 填充 1,513/1,839（82.3%）、`TOTAL_SHARES` 1,570（85.4%）、总资产 88.8%、营业总收入 81.1%、扣非归母 15.6%（低填充如实保留）。
+- 更正 99 行（parsed 2、unparsed 97 阻断回退）；无报告期行 51；同日多版 58 组 fail-closed；ok 1,681 / no_consolidated 59。原始首次披露与更正分行保留公告日/url/id，不用修订值回填，无法核实留 NA。
+- 校验：cells 156,707，token×单位不一致 0、疑漏乘 0、期间不符 0；资产恒等式 1,582/1,584（2 行失败保留原值）。产物 `financial_pit_batch3_v3.parquet/csv`、`financial_pit_batch3_v3_cells.parquet`、`batch3_v3_*`（stats 含 SHA256）。累计 180 家；剩余约 2,935 家按 `--offset 180 --out-prefix batch4_v3` 分批续跑。
