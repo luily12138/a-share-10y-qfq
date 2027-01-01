@@ -114,3 +114,10 @@ PIT 使用：按 `announcement_date <= 交易日` 取当时最新 `version_seq`�
 - 更正 76 行（parsed 2、unparsed 74 阻断回退）；无报告期行 38；同日多版 41 组 fail-closed；ok 1,706 / no_consolidated 36。原始与更正分行保留公告日/url/id，不用修订值回填，无法核实留 NA。
 - 校验：cells 159,863，token×单位不一致 0、疑漏乘 0、期间不符 0；资产恒等式 1,666/1,666 全过。过程异常：抓取中途进程被 SIGTERM 截断 cells.gz，逐 gzip member 打捞 159,543 条唯一 cells、去重 raw 重复 3 份、断点补抓 cells 丢失的 5 份 ok 文档与 1 份下载中断文档（fail=0），重建后校验如上；损坏原件留本地 `.corrupt.bak` 未入仓。
 - 产物 `financial_pit_batch4_v3.parquet/csv`、`financial_pit_batch4_v3_cells.parquet`、`batch4_v3_*`（stats 含 SHA256）。累计 240 家；剩余约 2,875 家按 `--offset 240 --out-prefix batch5_v3` 分批续跑。
+
+## Batch5 v3（2027-01-01，offset 240 续跑）
+
+- 口径同前：下 60 家（零重叠），选集 1,886 份全部抓取成功、1,888 行，公告日 2016-04-12–2023-06-22（公告日 >2022-12-31 共 81 行，含 2022 年报 70 行）。首跑中途被 SIGTERM（949/1,886），打捞重写 cells 无 ok 文档丢失后断点续跑 fail=0。
+- 字段 25 个：`INVENTORY` 1,600/1,888（84.8%）、`TOTAL_SHARES` 1,633（86.5%）、总资产 91.8%、营业总收入 85.1%、扣非归母 13.4%。
+- 更正 114 行（parsed 0、unparsed 114 全部阻断回退）；无报告期行 50；同日多版 65 组 fail-closed；ok 1,755 / no_consolidated 19。原始与更正分行保留公告日/url/id，不用修订值回填，无法核实留 NA。
+- 校验：cells 159,871，token×单位不一致 0、疑漏乘 0、期间不符 0；资产恒等式 1,688/1,703（15 行失败保留原值未逐条定性，为各批最高，使用时注意）。产物 `financial_pit_batch5_v3.parquet/csv`、`financial_pit_batch5_v3_cells.parquet`、`batch5_v3_*`（stats 含 SHA256）。累计 300 家；剩余约 2,815 家按 `--offset 300 --out-prefix batch6_v3` 分批续跑。
