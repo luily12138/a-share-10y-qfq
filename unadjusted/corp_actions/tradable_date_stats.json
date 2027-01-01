@@ -1,0 +1,79 @@
+{
+ "missing_before": 1882,
+ "filled": 1875,
+ "blank": 7,
+ "sh_known_rechecked": 9,
+ "sh_known_corrected": 7,
+ "coverage_all": {
+  "denom": 4842,
+  "non_null": 4835,
+  "pct": 99.86
+ },
+ "coverage_sh": {
+  "denom": 1873,
+  "non_null": 1873,
+  "pct": 100.0
+ },
+ "coverage_sz": {
+  "denom": 2969,
+  "non_null": 2962,
+  "pct": 99.76
+ },
+ "announcement_id_coverage": {
+  "denom": 36480,
+  "non_null": 35644,
+  "pct": 97.71
+ },
+ "method_counts": {
+  "table_header_col": 1722,
+  "inline": 150,
+  "table_ab_rest": 11,
+  "fail": 7,
+  "inline_no_year": 1
+ },
+ "blank_rows": [
+  {
+   "code": "002753",
+   "symbol": "sz002753",
+   "ex_date": "2018-06-05",
+   "announcement_id": "1205017159"
+  },
+  {
+   "code": "002416",
+   "symbol": "sz002416",
+   "ex_date": "2018-06-06",
+   "announcement_id": "1205017374"
+  },
+  {
+   "code": "000736",
+   "symbol": "sz000736",
+   "ex_date": "2018-06-22",
+   "announcement_id": "1205058174"
+  },
+  {
+   "code": "002932",
+   "symbol": "sz002932",
+   "ex_date": "2021-07-20",
+   "announcement_id": "1210465222"
+  },
+  {
+   "code": "000833",
+   "symbol": "sz000833",
+   "ex_date": "2024-06-07",
+   "announcement_id": "1220225669"
+  },
+  {
+   "code": "301097",
+   "symbol": "sz301097",
+   "ex_date": "2026-06-08",
+   "announcement_id": "1225329776"
+  },
+  {
+   "code": "001301",
+   "symbol": "sz001301",
+   "ex_date": "2026-07-03",
+   "announcement_id": "1225392379"
+  }
+ ],
+ "note": "深市7行实施公告未载起始交易日且无单独上市公告,留空不估填;沪市已有9行旧到账日口径按PDF上市日修正7行"
+}

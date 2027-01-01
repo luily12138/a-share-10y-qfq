@@ -40,28 +40,28 @@
   },
   "new_share_tradable_bonus_transfer_gt0": {
    "denom": 4842,
-   "non_null": 2960,
-   "pct": 61.13
+   "non_null": 4835,
+   "pct": 99.86
   },
   "new_share_tradable_bonus_transfer_sh": {
    "denom": 1873,
-   "non_null": 9,
-   "pct": 0.48
+   "non_null": 1873,
+   "pct": 100.0
   },
   "new_share_tradable_bonus_transfer_sz": {
    "denom": 2969,
-   "non_null": 2951,
-   "pct": 99.39
+   "non_null": 2962,
+   "pct": 99.76
   },
   "announcement_id": {
    "denom": 36480,
-   "non_null": 35585,
-   "pct": 97.55
+   "non_null": 35644,
+   "pct": 97.71
   },
   "announcement_url": {
    "denom": 36480,
-   "non_null": 35585,
-   "pct": 97.55
+   "non_null": 35644,
+   "pct": 97.71
   },
   "bonus_funding_source_verified": {
    "denom": 36480,
