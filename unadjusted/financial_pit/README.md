@@ -149,3 +149,10 @@ PIT 使用：按 `announcement_date <= 交易日` 取当时最新 `version_seq`�
 - 字段 25 个：`INVENTORY` 1,598/1,895（84.3%）、`TOTAL_SHARES` 1,632（86.1%）、总资产 89.8%、营业总收入 83.8%、扣非归母 12.9%。
 - 更正 126 行（parsed 4、unparsed 122 阻断回退）；无报告期行 65；同日多版 68 组 fail-closed；ok 1,720 / no_consolidated 49。原始与更正分行保留公告日/url/id，不用修订值回填，无法核实留 NA。
 - 校验：cells 158,800，三项扫描 0 异常；资产恒等式 1,665/1,668。产物 `financial_pit_batch9_v3.parquet/csv`、`financial_pit_batch9_v3_cells.parquet`、`batch9_v3_*`（stats 含 SHA256）。累计 540 家；剩余约 2,575 家按 `--offset 540 --out-prefix batch10_v3` 分批续跑。
+
+## Batch10 v3（2027-01-02，offset 540 续跑）
+
+- 口径同前：下 60 家（零重叠），1,895 份全部抓取成功（多次 VM 重启/OOM 中断，断点补抓 fail=0；打捞工具 `salvage_cells.py` 全 gzip member 扫描+备份）、1,896 行，公告日 2016-04-15–2023-05-17（公告日 >2022-12-31 共 66 行，含 2022 年报 59 行）。
+- 字段 25 个：`INVENTORY` 1,546/1,896（81.5%）、`TOTAL_SHARES` 1,610（84.9%）、总资产 86.8%、营业总收入 81.0%、扣非归母 15.7%。
+- 更正 144 行（parsed 6、unparsed 138 阻断回退）；无报告期行 75；同日多版 80 组 fail-closed；ok 1,689 / no_consolidated 63。原始与更正分行保留公告日/url/id，不用修订值回填，无法核实留 NA。
+- 校验：cells 154,989，三项扫描 0 异常；资产恒等式 1,612/1,616。产物 `financial_pit_batch10_v3.parquet/csv`、`financial_pit_batch10_v3_cells.parquet`、`batch10_v3_*`（stats 含 SHA256）。累计 600 家；剩余约 2,515 家按 `--offset 600 --out-prefix batch11_v3` 分批续跑。
