@@ -1,0 +1,102 @@
+{
+ "prefix": "batch11_v3",
+ "rows": 1927,
+ "docs": 1927,
+ "companies": 60,
+ "announcement_date_range": [
+  "2016-04-01",
+  "2023-06-17"
+ ],
+ "extract_status": {
+  "ok": 1764,
+  "correction_unparsed": 121,
+  "no_consolidated_statements_found": 39,
+  "correction_parsed": 3
+ },
+ "version_event": {
+  "original": 1624,
+  "correction": 124,
+  "updated": 106,
+  "cancelled_original": 73
+ },
+ "field_fill": {
+  "TOTAL_OPERATE_INCOME": 1639,
+  "OPERATE_INCOME": 1528,
+  "TOTAL_PROFIT": 1487,
+  "INCOME_TAX": 1490,
+  "NETPROFIT": 1561,
+  "PARENT_NETPROFIT": 1655,
+  "PARENT_NETPROFIT_DEDUCTED": 257,
+  "TOTAL_ASSETS": 1773,
+  "TOTAL_LIABILITIES": 1751,
+  "TOTAL_PARENT_EQUITY": 1577,
+  "TOTAL_EQUITY": 1749,
+  "INVENTORY": 1686,
+  "TOTAL_SHARES": 1686,
+  "NOTES_PAYABLE": 1073,
+  "ACCOUNTS_PAYABLE": 1493,
+  "NOTES_ACCOUNTS_PAYABLE": 191,
+  "ADVANCE_RECEIPTS": 1313,
+  "CONTRACT_LIABILITIES": 676,
+  "NETCASH_OPERATE": 1573,
+  "OPERATE_CASH_INFLOW": 1591,
+  "OPERATE_CASH_OUTFLOW": 1589,
+  "SALES_CASH_RECEIVED": 1633,
+  "OTHER_OPERATE_CASH_RECEIVED": 1498,
+  "OTHER_OPERATE_CASH_PAID": 1489,
+  "CAPEX_CASH_PAID": 1547
+ },
+ "field_fill_rate": {
+  "TOTAL_OPERATE_INCOME": 0.8505,
+  "OPERATE_INCOME": 0.7929,
+  "TOTAL_PROFIT": 0.7717,
+  "INCOME_TAX": 0.7732,
+  "NETPROFIT": 0.8101,
+  "PARENT_NETPROFIT": 0.8588,
+  "PARENT_NETPROFIT_DEDUCTED": 0.1334,
+  "TOTAL_ASSETS": 0.9201,
+  "TOTAL_LIABILITIES": 0.9087,
+  "TOTAL_PARENT_EQUITY": 0.8184,
+  "TOTAL_EQUITY": 0.9076,
+  "INVENTORY": 0.8749,
+  "TOTAL_SHARES": 0.8749,
+  "NOTES_PAYABLE": 0.5568,
+  "ACCOUNTS_PAYABLE": 0.7748,
+  "NOTES_ACCOUNTS_PAYABLE": 0.0991,
+  "ADVANCE_RECEIPTS": 0.6814,
+  "CONTRACT_LIABILITIES": 0.3508,
+  "NETCASH_OPERATE": 0.8163,
+  "OPERATE_CASH_INFLOW": 0.8256,
+  "OPERATE_CASH_OUTFLOW": 0.8246,
+  "SALES_CASH_RECEIVED": 0.8474,
+  "OTHER_OPERATE_CASH_RECEIVED": 0.7774,
+  "OTHER_OPERATE_CASH_PAID": 0.7727,
+  "CAPEX_CASH_PAID": 0.8028
+ },
+ "correction_rows": 124,
+ "correction_parsed_rows": 3,
+ "scan": {
+  "cells_total": 162835,
+  "cells_ok": 147750,
+  "unit_unknown_cells": 1811,
+  "unit_conflict_cells": 16,
+  "non_cny_cells": 0,
+  "token_unit_mismatch": 0,
+  "suspect_unscaled": 0,
+  "period_mismatch_target_cells": 0,
+  "same_day_multiversion_groups": 80,
+  "identity_assets_liab_equity": {
+   "n": 1744,
+   "pass": 1743,
+   "fail": 1
+  },
+  "report_period_unknown_rows": 56,
+  "announcement_after_2022_rows": 69,
+  "period_2022_annual_rows": 65
+ },
+ "sha256": {
+  "financial_pit_batch11_v3.parquet": "3c837bed4e927f18ea28a5244042602610bb5ebe1a36f6dba7a97b244c0f211f",
+  "financial_pit_batch11_v3.csv": "8650c4dda7fef373cc14be3add129d9484c5680459f70595494e0bd2c6acbedc",
+  "financial_pit_batch11_v3_cells.parquet": "42eebc6729094aad1a815cf3558afac2081cc81b4731858ca015ba0adfd45761"
+ }
+}
